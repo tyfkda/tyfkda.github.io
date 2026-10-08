@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- Head tag -->
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--Description-->
+    
+        <meta name="description" content="Part1で一応双方向パストレを動かせるようになったけど、アルゴリズムや数式の理解を中心にしていたためかなり愚直に計算していた。
+しかしそれだと無駄が多い。
+そこで早くも最適化を適用してみる。">
+    
+
+    <!--Author-->
+    
+        <meta name="author" content="tyfkda">
+    
+
+    <!--Open Graph Title-->
+    
+        <meta property="og:title" content="双方向パストレ Part 2：多少の最適化"/>
+    
+
+    <!--Open Graph Description-->
+    
+
+    <!--Open Graph Site Name-->
+    <meta property="og:site_name" content="Kludge Factory"/>
+
+    <!--Type page-->
+    
+        <meta property="og:type" content="article" />
+    
+
+    <!--Page Cover-->
+    
+
+        <meta name="twitter:card" content="summary" />
+    
+
+    <!-- Title -->
+    
+    <title>双方向パストレ Part 2：多少の最適化 - Kludge Factory</title>
+
+    <link rel="alternative" href="/atom.xml" title="Kludge Factory" type="application/atom+xml">
+
+    <!-- Bootstrap Core CSS -->
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    <!-- Custom Fonts -->
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="//fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="//fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    <script src="//oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="//oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Canonical link -->
+    <link rel="canonical" href="https://tyfkda.github.io/blog/2026/10/08/bidirectional-pt-opt.html"/>
+
+    <!-- Gallery -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.css" type="text/css" rel="stylesheet" />
+
+    <!-- Google Analytics -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XZBJ9Y9SG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4XZBJ9Y9SG');
+</script>
+
+
+
+    <!-- favicon -->
+    
+    <link rel="icon" href="/favicon.ico">
+    
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" integrity="sha384-WcoG4HRXMzYzfCgiyfrySxx90XSl2rxY5mnVY5TwtWE6KLrArNKn0T/mOgNL0Mmi" crossorigin="anonymous">
+    <style>
+        .katex {
+            text-wrap: nowrap;
+        }
+    </style>
+
+    <!-- The loading of KaTeX is deferred to speed up page rendering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" integrity="sha384-J+9dG2KMoiR9hqcFao0IBLwxt6zpcyN68IgwzsCSkbreXUjmNVRhPFTssqdSGjwQ" crossorigin="anonymous"></script>
+
+    <!-- To automatically render math in text elements, include the auto-render extension: -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body, {demiliters: [
+    // {left: '$', right: '$', display: false},
+    {left: '$$', right: '$$', display: true},
+    // {left: '\\[', right: '\\]', display: true},
+    {left: '\\(', right: '\\)', display: false},
+
+    // {left: '\\begin{equation}', right: '\\end{equation}', display: true},
+    // {left: '\\begin{align}', right: '\\end{align}', display: true},
+    // {left: '\\begin{alignat}', right: '\\end{alignat}', display: true},
+    // {left: '\\begin{gather}', right: '\\end{gather}', display: true},
+    // {left: '\\begin{CD}', right: '\\end{CD}', display: true},
+    // {left: '\\begin{eqnarray*}', right: '\\end{eqnarray*}', display: true},
+
+]}
+);"></script>
+    
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+
+<body>
+    <!-- Menu -->
+    <!-- Navigation -->
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">Kludge Factory</a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right">
+                
+                    <li>
+                        <a href="/blog/gallery">
+                            
+                                Gallery
+                            
+                        </a>
+                    </li>
+                
+                    <li>
+                        <a href="/blog/archive/">
+                            
+                                Archives
+                            
+                        </a>
+                    </li>
+                
+                    <li>
+                        <a href="/tags">
+                            
+                                Tags
+                            
+                        </a>
+                    </li>
+                
+            </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+    <!-- /.container -->
+</nav>
+
+    <!-- Main Content -->
+    <!-- Page Header -->
+<!-- Set your background image for this header in your post front-matter: cover -->
+
+<header class="intro-header" style="background-image: url('/assets/img/home-bg.jpeg')">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <h1>双方向パストレ Part 2：多少の最適化</h1>
+                    
+                    <span class="meta">
+                        <!-- Date and Author -->
+                        
+                        
+                            2026-10-08
+                        
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Post Content -->
+<article>
+    <div class="container">
+        <div class="row">
+
+            <!-- Tags and categories -->
+           
+
+            <!-- Gallery -->
+            
+
+            <!-- Post Main Content -->
+            <div class="col-lg-9 col-md-9">
+                <p>Part1で一応双方向パストレを動かせるようになったけど、アルゴリズムや数式の理解を中心にしていたためかなり愚直に計算していた。
+しかしそれだと無駄が多い。
+そこで早くも最適化を適用してみる。</p>
+<span id="more"></span>
+
+<h4 id="双方向パストレ：シリーズ目次"><a href="#双方向パストレ：シリーズ目次" class="headerlink" title="双方向パストレ：シリーズ目次"></a>双方向パストレ：シリーズ目次</h4><ul>
+<li>前提内容：<a href="/blog/2025/11/10/pt-nee-mis.html" title="パストレーサーで直接光part2：サンプリングを組み合わせてノイズを減らす (Next Event Estimation, Multiple Importance Sampling)">MIS</a>、<a href="/blog/2026/07/30/three-point-form-pt.html" title="3点形式でパストレーサーを動かしてみる">3点形式</a>、<a href="/blog/2026/08/26/path-integral-pt.html" title="光源・視点双方からの経路を接続するパストレーサー（経路積分）">経路積分</a></li>
+<li><a href="/blog/2026/09/30/bidirectional-pt-mis.html" title="双方向パストレ Part 1：複数経路でMIS適用">Part 1：複数経路でMIS適用</a></li>
+<li><strong>Part 2：多少の最適化</strong>　←本記事</li>
+</ul>
+<h3 id="幾何項Gと確率密度の打ち消し"><a href="#幾何項Gと確率密度の打ち消し" class="headerlink" title="幾何項Gと確率密度の打ち消し"></a>幾何項Gと確率密度の打ち消し</h3><p>スループットの計算時、拡散反射面の場合に幾何項Gを確率密度で除算するんだけどどちらもほぼ同じ項：距離二乗とコサインを含んでいる
+（<a href="/blog/2026/07/30/three-point-form-pt.html" title="3点形式でパストレーサーを動かしてみる">3点形式</a>の式(8.3)、(8.10)を参照）。
+しかも重点的サンプリングでコサインに比例した確率密度で反射ベクトルを生成している場合には完全に打ち消される！</p>
+<p>これを利用することで、<code>calculateThroughput</code>がだいぶ削れる：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function">Vec <span class="title">calculateThroughput</span><span class="params">(<span class="type">const</span> Vertex&amp; vi, <span class="type">const</span> Vertex&amp; vj)</span> </span>&#123;</span><br><span class="line"><span class="meta">#<span class="keyword">if</span> !NO_CANCEL_G_AND_PDF</span></span><br><span class="line">  <span class="comment">// コサイン重み付けサンプリングでは pA = G / pi なので、</span></span><br><span class="line">  <span class="comment">// bsdf * G / pA = bsdf * G / (G / pi) = bsdf * pi となり G が打ち消し合う</span></span><br><span class="line">  <span class="comment">// スペキュラ面では vj.pdf_fwd = vi.rr、拡散反射面でも同様にvi.rrを使う</span></span><br><span class="line">  <span class="type">double</span> k = vi.refl == DIFF ? M_PI : <span class="number">1.0</span>;</span><br><span class="line">  <span class="keyword">return</span> vi.throughput.<span class="built_in">mult</span>(vi.brdf * (k / vi.rr));</span><br><span class="line"><span class="meta">#<span class="keyword">else</span></span></span><br><span class="line">  ...愚直に計算するコード</span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>&nbsp;<a href="/blog/2026/09/30/bidirectional-pt-mis.html#calculateThroughput-%E3%82%B9%E3%83%AB%E3%83%BC%E3%83%97%E3%83%83%E3%83%88%E3%81%AE%E8%A8%88%E7%AE%97" title="双方向パストレ Part 1：複数経路でMIS適用">Part 1</a>に比べて、関数内で新たに<code>G</code>を計算する必要も、<code>pdf</code>で除算する必要もなくなった</li>
+<li>Part 1では<strong>vj</strong><code>.pdf_fwd</code>で除算していたのに対し、この修正では<strong>vi</strong><code>.rr</code>での除算に変更されたことに違和感を覚えるが、<code>pdf_fwd</code>は前の頂点からのロシアンルーレットの確率<code>rr</code>を含めた値なので、<code>rr</code>だけを得たい場合には前の頂点の値を使う必要がある</li>
+</ul>
+<h4 id="論文内の解説箇所"><a href="#論文内の解説箇所" class="headerlink" title="論文内の解説箇所"></a>論文内の解説箇所</h4><p>Veach論文10.2「数学的公式化」 “<strong>重みなしの寄与 \(C_{s,t}^*\)</strong>“ 以降に記述がある：</p>
+<blockquote>
+<p>Also, notice that the geometry factors \(G(\bm{x} \leftrightarrow \bm{x^\prime})\) do not appear in the formulas
+for \(\alpha_i^L\) and \(\alpha_i^E\), because these factors occur in both the numerator and denominator of (10.5) (see the definitions of \(p_i^L\) and \(p_i^E\)).</p>
+</blockquote>
+<p>式(10.5)は：</p>
+<p>$$
+C_{s,t}^* \equiv \frac{f_j(\bar{x})}{p_{s,t}(\bar{x}_{s,t})}. \tag{10.5}
+$$</p>
+<p>で、\(f_j(\bar{x})\)は式(10.2)：</p>
+<p>$$
+\begin{align*}
+f_j(\bar{x}) &#x3D;&amp; L_e(\bm{x_0} \to \bm{x_1}) G(\bm{x_0} \leftrightarrow \bm{x_1}) W_e^{(j)}(\bm{x_{k-1} \to \bm{x_k}}) \\
+ &amp; \cdot \prod_{i&#x3D;1}^{k-1} f_s(\bm{x_{i-1} \to \bm{x_i} \to \bm{x_{i+1}}}) G(\bm{x_i} \leftrightarrow \bm{x_{i+1}}). \tag{10.2}
+\end{align*}
+$$</p>
+<p>、\(p_{s,t}(\bar{x}_{s,t})\)は式(10.4)：</p>
+<p>$$
+p_{s,t}(\bar{x}_{s,t}) &#x3D; p_s^L p_t^E. \tag{10.4}
+$$</p>
+<p>光源部分経路の確率密度 \(p_s^L\)や、視点部分経路の確率密度\(p_t^E\)はその少し前に書かれていて（式番号なし）、</p>
+<p>$$
+\begin{align*}
+p_i^L &amp;&#x3D; P_{\delta^\perp}(\bm{y_{i-2}} \to \bm{y_{i-1}}) G(\bm{y_{i-2}} \leftrightarrow \bm{y_{i-1}}) p_{i-1}^L \quad for \ i \ge 2, \\
+p_i^E &amp;&#x3D; P_{\delta^\perp}(\bm{z_{i-2}} \to \bm{z_{i-1}}) G(\bm{z_{i-2}} \leftrightarrow \bm{z_{i-1}}) p_{i-1}^E \quad for \ i \ge 2.
+\end{align*}
+$$</p>
+<p>再帰的になっているため全頂点の確率密度が掛け合わされる（細かいので省くが、頂点0,1は光源・視点の開始点と方向成分で別の計算式）。</p>
+<ul>
+<li>\(P_{\delta^\perp}(\bm{y_{i-1}} \to \bm{y_i})\)は\(\bm{y_{i-1}}\)から\(\bm{y_i}\)の方向を選んだ確率密度の投影立体角測度</li>
+</ul>
+<p>でこれらを使うと大もとの重みなしの寄与が、光源部分経路と視点部分経路の頂点ごとに事前に計算できて、</p>
+<p>$$
+C_{s,t}^* &#x3D; \alpha_s^L c_{s,t} \alpha_t^E, \tag{10.8}
+$$</p>
+<p>となり、\(\alpha_s^L\)や\(\alpha_t^E\)がコードで言うところのスループット、
+\(c_{s,t}\)が接続係数（両BRDFと幾何項G）ということですな。</p>
+<h3 id="寄与が少ない経路の接続をロシアンルーレットで省く"><a href="#寄与が少ない経路の接続をロシアンルーレットで省く" class="headerlink" title="寄与が少ない経路の接続をロシアンルーレットで省く"></a>寄与が少ない経路の接続をロシアンルーレットで省く</h3><p>パストレで一番処理負荷がかかるのは交差判定。
+双方向パストレでは部分経路の追跡以外にも接続時にシャドウレイでの判定が必要になる。
+「そのシャドウレイで発生する交差判定のコスト、すべての経路接続には正当化できませんよね？」とVeachに詰められる。</p>
+<p>「これは仕方なくない？必要経費でしょ」と思うんだけど、そういうところも手を抜かない。
+反射回数が多くて寄与が小さい経路ではロシアンルーレットで棄却してやることで、分散は増えてしまうが計算量は減らすことができる。</p>
+<p><code>connectVertices</code> で接続判定をする際にスループットの値を考慮して、閾値以下になったらロシアンルーレットで弾くようにすれば簡単に組み込めるでしょう：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="type">double</span> <span class="title">connectVertices</span><span class="params">(<span class="type">const</span> Vertex&amp; ys, <span class="type">const</span> Vertex&amp; zt, Vec* out, <span class="type">unsigned</span> <span class="type">short</span> *Xi)</span> </span>&#123;</span><br><span class="line">  Vec d = ys.p - zt.p;</span><br><span class="line">  <span class="type">double</span> dot_ys = -ys.n.<span class="built_in">dot</span>(d);</span><br><span class="line">  <span class="keyword">if</span> (dot_ys &lt;= <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">  <span class="type">double</span> dot_zt = zt.n.<span class="built_in">dot</span>(d);</span><br><span class="line">  <span class="keyword">if</span> (dot_zt &lt;= <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">  <span class="type">double</span> dist2 = d.<span class="built_in">squareLength</span>();</span><br><span class="line"></span><br><span class="line">  <span class="comment">// dを正規化してない状態で内積値を計算してるので余分に掛かっているdist^2を除算することで、</span></span><br><span class="line">  <span class="comment">// 幾何因子 G = (cosθo * cosθi&#x27;) / dist^2 を計算</span></span><br><span class="line">  <span class="type">double</span> G = (dot_ys * dot_zt) / (dist2 * dist2);</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 接続ロシアンルーレット</span></span><br><span class="line">  Vec unoccluded = ys.brdf.<span class="built_in">mult</span>(zt.brdf).<span class="built_in">mult</span>(ys.throughput).<span class="built_in">mult</span>(zt.throughput) * G;</span><br><span class="line">  <span class="type">double</span> lum = unoccluded.<span class="built_in">max</span>();</span><br><span class="line"></span><br><span class="line">  <span class="keyword">constexpr</span> <span class="type">double</span> THRESHOLD = <span class="number">0.1</span>;</span><br><span class="line">  <span class="type">double</span> q = lum / THRESHOLD;</span><br><span class="line">  <span class="type">double</span> weight_rr = <span class="number">1.0</span>;</span><br><span class="line">  <span class="keyword">if</span> (q &lt; <span class="number">1</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="built_in">erand48</span>(Xi) &gt;= q)</span><br><span class="line">      <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    weight_rr = <span class="number">1.0</span> / q;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 生き残った場合のみシャドウレイを撃つ</span></span><br><span class="line">  <span class="type">double</span> dist = <span class="built_in">sqrt</span>(dist2);</span><br><span class="line">  <span class="keyword">if</span> (!<span class="built_in">is_visible</span>(<span class="built_in">Ray</span>(zt.p, d * (<span class="number">1.0</span> / dist)), dist))</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">  *out = unoccluded * weight_rr;</span><br><span class="line">  <span class="keyword">return</span> G;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>接続の可視判定を行う前にスループットと接続係数で計算した値の大きさから閾値を決めて、ランダムで接続を失敗させる<ul>
+<li><code>THRESHOLD = 0.1</code> としてみた</li>
+</ul>
+</li>
+<li>&nbsp;<a href="/blog/2026/09/30/bidirectional-pt-mis.html#connectVertices-%E9%A0%82%E7%82%B9%E5%90%8C%E5%A3%AB%E3%81%AE%E6%8E%A5%E7%B6%9A" title="双方向パストレ Part 1：複数経路でMIS適用">Part 1</a>では接続係数を返すだけでスループットは乗じてなかったが今回は内部で計算済み（<code>unoccluded</code>）なのでそれも含めた値を返すように変更、そのため呼出側では乗じる計算を削除する必要あり</li>
+</ul>
+<h4 id="論文内の解説箇所-1"><a href="#論文内の解説箇所-1" class="headerlink" title="論文内の解説箇所"></a>論文内の解説箇所</h4><p>Veach論文10.4「可視テストの数を減らす」以降に記述あり</p>
+<ul>
+<li>10.4.1「効率性最適化ロシアンルーレット」でどのくらい効果があるのかが指針として解説されるがよく理解できず…</li>
+</ul>
+<h3 id="MISの分母計算のループを除去"><a href="#MISの分母計算のループを除去" class="headerlink" title="MISの分母計算のループを除去"></a>MISの分母計算のループを除去</h3><p>前回のMISの重みを求める計算で、同じ経路長の各戦略でサンプリングした際の確率密度を求めるには頂点の伸長・縮退の係数を順に掛けていけば求められるというのを使い、それらを足し合わせることで分母を求めた。
+ただこの方式だと経路接続時に各頂点に対する計算が必要になってしまっていた。
+これを事前に計算しておくことでより効率的にできる。</p>
+<ul>
+<li>この最適化がどこで提唱されたのかググったけどわからなかった…</li>
+</ul>
+<h4 id="天下り的に"><a href="#天下り的に" class="headerlink" title="天下り的に"></a>天下り的に</h4><p>突然だけど天下り的に次のような数列：</p>
+<p>$$
+m_i &#x3D; 1 + m_{i-1} \left(\frac{p(\bm{x_{i-1}} \gets \bm{x_i})}{p(\bm{x_{i-2}} \to \bm{x_{i-1}})}\right)^\beta
+$$</p>
+<p>を考えてみる。
+この\(s\)番目の項\(m_s\)と\(p_{s-1}^\beta\)を乗じてみると：</p>
+<p>$$
+\begin{align*}
+m_s \cdot p_{s-1}^\beta &amp;&#x3D; \left(1 + m_{s-1} \left(\frac{p(\bm{x_{s-1}} \gets \bm{x_s})}{p(\bm{x_{s-2}} \to \bm{x_{s-1}})}\right)^\beta \right) p_{s-1}^\beta \\
+ &amp;&#x3D; p_{s-1}^\beta + m_{s-1} \left(\frac{p(\bm{x_{s-1}} \gets \bm{x_s})}{p(\bm{x_{s-2}} \to \bm{x_{s-1}})} p_{s-1}\right)^\beta \\
+ &amp;&#x3D; p_{s-1}^\beta + m_{s-1} \cdot p_{s-2}^\beta
+\end{align*}
+$$</p>
+<p>インデックスが1つ減った後ろの項の展開を続けると最終的に：</p>
+<p>$$
+\begin{align*}
+m_s \cdot p_{s-1}^\beta &amp;&#x3D; p_{s-1}^\beta + p_{s-2}^\beta + \cdots + p_1^\beta + p_0^\beta \\
+ &amp;&#x3D; \sum_{i&#x3D;0}^{s-1} p_i^\beta
+\end{align*}
+$$</p>
+<p>となって\(s\)未満の全戦略での確率密度の\(\beta\)乗の和が得られる。
+これを光源・視点部分経路の両方で行うことでMIS重み計算の分母が計算できる。</p>
+<p>シーンの追跡時に前の頂点情報を使ってこの\(m_i\)を頂点情報として格納しておき、経路接続時にループせず定数時間で計算できるようになる。</p>
+<ul>
+<li>i番目の項がi-1番目の頂点の伸縮係数を用いる点に注意！</li>
+</ul>
+<h4 id="初項の扱い"><a href="#初項の扱い" class="headerlink" title="初項の扱い"></a>初項の扱い</h4><p>i&#x3D;0の初項は特別扱いが必要で、初期値として0または1を入れる：
+光源部分経路の場合は1、視点部分経路の場合は0。</p>
+<p>この違いはシーンの追跡で到達できるかどうかからきていて、smallpt相当のシーンでは光源は大きさを持っているため追跡できるのに対して、視点はピンホールカメラでありレイの反射で到達しないので、到達の確率密度を0とする必要がある。</p>
+<h4 id="スペキュラ面の扱い"><a href="#スペキュラ面の扱い" class="headerlink" title="スペキュラ面の扱い"></a>スペキュラ面の扱い</h4><p>分母にはすべてのサンプリング戦略の確率密度を入れていいわけではなく、どちらかでもスペキュラ面の場合には省く必要がある。</p>
+<p>その場合は、1の加算をなくすことで取り除くことができる。</p>
+<h4 id="接続時の計算"><a href="#接続時の計算" class="headerlink" title="接続時の計算"></a>接続時の計算</h4><p>部分経路同士の接続時にどういう計算が必要になるか？
+現在注目している接続エッジ\((s,t)\)から1つずらしたサンプリング戦略\((s-1,t+1)\)と\((s+1,t-1)\)への係数の計算が必要となる。</p>
+<p>戦略\((s-1,t+1)\)への係数は、</p>
+<p>$$
+\frac{p(\bm{x_s} \gets \bm{x_t})}{p(\bm{x_{s-1}} \to \bm{x_s})}
+$$</p>
+<p>戦略\((s+1,t-1)\)への係数は、</p>
+<p>$$
+\frac{p(\bm{x_s} \to \bm{x_t})}{p(\bm{x_{t}} \gets \bm{x_{t-1}})}
+$$</p>
+<p>で求められる。
+双方の分子：\(p(\bm{x_s} \gets \bm{x_t})\)も\(p(\bm{x_s} \to \bm{x_t})\)も現在の接続エッジをまたぐ確率密度：</p>
+<p>$$
+\frac{\cos\theta_s \cdot \cos\theta_t}{\pi \cdot ||\bm{x_t} - \bm{x_s}||^2} &#x3D; \frac{G}{\pi}
+$$</p>
+<p>で計算できる（\(\cos\theta_s&#x2F;\pi\)が拡散反射面でコサイン重み付け重点的サンプリングを行うことに基づいている）。</p>
+<ul>
+<li>細かくは、ロシアンルーレットの確率も掛ける必要がある</li>
+</ul>
+<p>分母はシーンの追跡時に頂点情報として格納済み。</p>
+<h4 id="視点の逆向き確率密度を正しい値に修正"><a href="#視点の逆向き確率密度を正しい値に修正" class="headerlink" title="視点の逆向き確率密度を正しい値に修正"></a>視点の逆向き確率密度を正しい値に修正</h4><p>経路の伸縮に順・逆方向の確率密度を用いるが、Part 1のコードでは視点の逆向き確率密度に異なる値が入っていたのを修正する必要がある。
+というのも現状はピンホールカメラなのでシーンの追跡によって視点に到達することがないため、逆向きの確率密度は0となる。
+MISの重み計算時に頂点の属性が <code>DIFF</code> ではないため分母には含まれず、先行の頂点もないため前回の計算結果に影響はなかったが、ここで正しい値である必要がある。</p>
+<p>視点の開始頂点の属性を <code>SPEC</code> としていたところを、ピンホールカメラであることを示す項目（<code>PINHOLE_CAM</code>）を追加する。
+でシーンの追跡時、1つ前の頂点の逆向き確率密度 <code>pdf_rev</code> を設定する際に <code>PINHOLE_CAM</code> だったら <code>0</code> にしてやる。</p>
+<h4 id="コード"><a href="#コード" class="headerlink" title="コード"></a>コード</h4><p>頂点情報に <code>mis_factor</code> を追加して：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">Vertex</span> &#123;</span><br><span class="line">  ...</span><br><span class="line"><span class="meta">#<span class="keyword">if</span> !NO_PRECALC_MIS_FACTOR</span></span><br><span class="line">  <span class="type">double</span> mis_factor = <span class="number">0</span>;  <span class="comment">// MIS 再帰累積係数</span></span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br><span class="line">  ...</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>シーンの追跡時に値を更新：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">traceScene</span><span class="params">(Ray r, <span class="type">unsigned</span> <span class="type">short</span> *Xi, vector&lt;Vertex&gt;* path, <span class="type">int</span> maxDepth=INT_MAX)</span></span>&#123;</span><br><span class="line">  <span class="keyword">for</span> (<span class="type">int</span> depth = <span class="number">0</span>; depth &lt; maxDepth; ) &#123;</span><br><span class="line">    ...</span><br><span class="line">    <span class="comment">// ここまでにロシアンルーレットの確率を設定しておく（光源だった場合は1.0）</span></span><br><span class="line">    <span class="comment">// 光源にあたった場合でも以下の更新を行なった後に抜けること</span></span><br><span class="line"></span><br><span class="line">    prev.pdf_rev = prev.refl == PINHOLE_CAM ? <span class="number">0.0</span> :  <span class="comment">// ピンホールカメラには到達しないため、逆向き確率密度は0とする必要がある</span></span><br><span class="line">                   (v.refl == DIFF ? G / M_PI : <span class="number">1.0</span>) * v.rr;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// prev.pdf_rev を設定後にmis_factorを計算する</span></span><br><span class="line"><span class="meta">#<span class="keyword">if</span> !NO_PRECALC_MIS_FACTOR</span></span><br><span class="line">    <span class="comment">// MIS 累積係数の再帰更新</span></span><br><span class="line">    <span class="type">double</span> m = prev.pdf_rev / prev.pdf_fwd;</span><br><span class="line">    <span class="type">double</span> delta = (prev.refl == DIFF &amp;&amp; v.refl == DIFF) ? <span class="number">1</span> : <span class="number">0</span>;</span><br><span class="line">    v.mis_factor = delta + (m * m) * prev.mis_factor;</span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br><span class="line">    ...</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>両頂点が<code>DIFF</code>で経路接続できる場合のみ<code>delta=1</code>とする</li>
+<li><code>m * m</code>で\(\beta&#x3D;2\)（パワーヒューリスティック）</li>
+</ul>
+<p>MISの重み計算で利用：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="type">double</span> <span class="title">calculatePathWeight</span><span class="params">(<span class="type">const</span> vector&lt;Vertex&gt;&amp; lightSubpath, <span class="type">int</span> s,</span></span></span><br><span class="line"><span class="params"><span class="function">                           <span class="type">const</span> vector&lt;Vertex&gt;&amp; eyeSubpath, <span class="type">int</span> t, <span class="type">double</span> G = <span class="number">0</span>)</span> </span>&#123;</span><br><span class="line">  <span class="type">int</span> k = s + <span class="number">1</span> + t; <span class="comment">// 経路長（エッジ数）</span></span><br><span class="line">  <span class="keyword">if</span> (k &lt;= <span class="number">1</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="number">1.0</span>;</span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">if</span> !NO_PRECALC_MIS_FACTOR</span></span><br><span class="line">  <span class="type">const</span> Vertex&amp; zt = eyeSubpath[t];</span><br><span class="line">  <span class="type">double</span> denom;  <span class="comment">// MISの分母：各戦略での接続確率密度（の比）のパワーヒューリスティック値合計</span></span><br><span class="line">  <span class="keyword">if</span> (s == <span class="number">-1</span>) &#123;  <span class="comment">// 視点部分経路で光源にたどり着いた</span></span><br><span class="line">    <span class="comment">// 経路接続がなく新たなエッジが発生してないため、頂点に計算済みのpdf比で計算できる</span></span><br><span class="line">    <span class="type">double</span> p0 = zt.pdf_rev / zt.pdf_fwd;  <span class="comment">// 光源サンプリングをして残りの頂点と接続した場合の確率密度の増減係数</span></span><br><span class="line">    denom = (p0 * p0) * zt.mis_factor;</span><br><span class="line">  &#125; <span class="keyword">else</span> &#123;        <span class="comment">// 接続エッジをまたぐ確率密度を計算</span></span><br><span class="line">    <span class="type">const</span> Vertex&amp; ys = lightSubpath[s];</span><br><span class="line">    <span class="type">double</span> ys_pdf_rev = (G / M_PI) * zt.rr;  <span class="comment">// 頂点ysがztからサンプリングされた場合の確率密度</span></span><br><span class="line">    <span class="type">double</span> ps_1 = ys_pdf_rev / ys.pdf_fwd;   <span class="comment">// 現在の接続を光源側に1つにずらす際の確率密度の増減係数</span></span><br><span class="line">    <span class="type">double</span> zt_pdf_rev = (G / M_PI) * ys.rr;  <span class="comment">// 頂点ztがysからサンプリングされた場合の確率密度</span></span><br><span class="line">    <span class="type">double</span> pt_1 = zt_pdf_rev / zt.pdf_fwd;   <span class="comment">// 現在の接続を視点側に1つにずらす際の確率密度の増減係数：pdf_fwd/pdf_rev じゃなく逆になっているのは視点部分経路が逆向きだから</span></span><br><span class="line">    denom = (ps_1 * ps_1) * ys.mis_factor + (pt_1 * pt_1) * zt.mis_factor;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> <span class="number">1.0</span> / (<span class="number">1</span> + denom);  <span class="comment">// `1+` は現在の接続経路の確率密度比の分</span></span><br><span class="line"><span class="meta">#<span class="keyword">else</span></span></span><br><span class="line">  ...愚直に計算するコード</span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>経路接続の場合は<code>G/M_PI</code>に<code>rr</code>を掛けた値を用いる</li>
+<li>視点部分経路の追跡で光源にたどり着いた場合には <code>s==-1</code> で呼び出され、その場合には経路の接続ではなく単独の経路で、その場合には頂点<code>zt</code>のpdfから求める<ul>
+<li>光源に達した場合はRRしてないので省かれている</li>
+</ul>
+</li>
+<li>どちらも部分経路をループでたどることなくO(1)</li>
+</ul>
+<p>他、注意点</p>
+<ul>
+<li>光源部分経路の始点は <code>mis_factor = 1</code> で初期化する必要がある
+（視点部分経路の始点は <code>mis_factor = 0</code>）</li>
+</ul>
+<h2 id="結果"><a href="#結果" class="headerlink" title="結果"></a>結果</h2><p>各変更を順に施した実行時間（640x480, 100spp）：</p>
+<table>
+<thead>
+<tr>
+<th align="left">内容</th>
+<th align="right">実行時間[秒]</th>
+<th align="right">割合[%]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">修正前（ベースライン）</td>
+<td align="right">19.821</td>
+<td align="right">100.00%</td>
+</tr>
+<tr>
+<td align="left">＋Gとpdfの相殺</td>
+<td align="right">19.585</td>
+<td align="right">98.81%</td>
+</tr>
+<tr>
+<td align="left">＋経路のRR</td>
+<td align="right">15.608</td>
+<td align="right">78.74%</td>
+</tr>
+<tr>
+<td align="left">＋MIS重みO(1)</td>
+<td align="right">15.077</td>
+<td align="right">76.07%</td>
+</tr>
+</tbody></table>
+<p>ロシアンルーレット以外は微々たる改善でしかないけども、仕組みの理解も進んでまあよしとしよう。</p>
+
+
+                
+                    <hr style="margin:48px 0 8px">
+                    <ul class="pager" style="display:flex; flex-direction:row; column-gap:8px">
+                        
+                        
+                            <li class="next" style="flex: 1 50%; text-align:right"><a href="/blog/2026/09/30/bidirectional-pt-mis.html">前：双方向パストレ Part 1：複数経路でMIS適用<span class="glyphicon glyphicon-chevron-right"></span></a></li>
+                        
+                    </ul>
+                
+
+                
+
+            </div>
+
+            <!-- Related posts -->
+            <div class="col-lg-3 col-md-3">
+                <div class="related-posts">
+                    <hr>
+                    <h3>関連記事</h3>
+                    
+                </div>
+
+                <!-- Recent posts -->
+                <div class="recent-posts">
+                    <hr>
+                    <h3>新着記事</h3>
+                    <ul class="recent_posts"><li class="recent_post"><a href="/blog/2026/10/08/bidirectional-pt-opt.html">双方向パストレ Part 2：多少の最適化</a></li><li class="recent_post"><a href="/blog/2026/09/30/bidirectional-pt-mis.html">双方向パストレ Part 1：複数経路でMIS適用</a></li><li class="recent_post"><a href="/blog/2026/09/04/pentomino-sat.html">ペントミノパズルをSATソルバで解く</a></li><li class="recent_post"><a href="/blog/2026/08/26/path-integral-pt.html">光源・視点双方からの経路を接続するパストレーサー（経路積分）</a></li><li class="recent_post"><a href="/blog/2026/07/30/three-point-form-pt.html">3点形式でパストレーサーを動かしてみる</a></li></ul>
+                </div>
+            </div>
+
+            <!-- Comments -->
+            
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    
+
+
+                </div>
+            
+        </div>
+    </div>
+</article>
+
+
+    <!-- Footer -->
+    <hr />
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <ul class="list-inline text-center">
+                    
+
+                    
+
+                    
+                        <li>
+                            <a href="https://github.com/tyfkda" target="_blank">
+                                <span class="fa-stack fa-lg">
+                                    <i class="fa fa-circle fa-stack-2x"></i>
+                                    <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                                </span>
+                            </a>
+                        </li>
+                    
+
+                    
+
+                    
+
+                    
+                </ul>
+                <p class="copyright text-muted">&copy; 2026 tyfkda<br></p>
+                <p class="copyright text-muted">Original Theme <a target="_blank" href="http://startbootstrap.com/template-overviews/clean-blog/">Clean Blog</a> from <a href="http://startbootstrap.com/" target="_blank">Start Bootstrap</a></p>
+                <p class="copyright text-muted">Adapted for <a target="_blank" href="https://hexo.io/">Hexo</a> by <a href="http://www.codeblocq.com/" target="_blank">Jonathan Klughertz</a></p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+    <!-- After footer scripts -->
+    
+<!-- jQuery -->
+<script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
+
+<!-- Bootstrap -->
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+
+<!-- Gallery -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.js" type="text/javascript" charset="utf-8"></script>
+
+<!-- Disqus Comments -->
+
+
+</body>
+</html>

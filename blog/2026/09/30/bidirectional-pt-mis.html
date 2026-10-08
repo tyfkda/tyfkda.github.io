@@ -227,7 +227,7 @@
 
             <!-- Post Main Content -->
             <div class="col-lg-9 col-md-9">
-                <p>光輸送問題・レンダリング方程式を体得するため、<a href="/blog/2026/07/30/three-point-form-pt.html" title="3点形式でパストレーサーを動かしてみる">3点形式</a>で表して解いてみたり、<a href="/blog/2026/08/26/path-integral-pt.html" title="光源・視点双方からの経路を接続するパストレーサー（経路積分）">経路積分</a>で描画してみて多少は理解が深まった。
+                <p>光輸送問題・レンダリング方程式を体得するため、3点形式で表して解いてみたり、経路積分で描画してみて多少は理解が深まった。
 これで一応準備が整った、いよいよ双方向パストレーシングをやってみる。</p>
 <p>特に、複数経路の結果を効率的に組み合わせる多重重点的サンプリングを用いる。</p>
 <span id="more"></span>
@@ -236,6 +236,11 @@
 
 <ul>
 <li>640x480, 10,000 spp, 30分20秒（8コア）</li>
+</ul>
+<h4 id="双方向パストレ：シリーズ目次"><a href="#双方向パストレ：シリーズ目次" class="headerlink" title="双方向パストレ：シリーズ目次"></a>双方向パストレ：シリーズ目次</h4><ul>
+<li>前提内容：<a href="/blog/2025/11/10/pt-nee-mis.html" title="パストレーサーで直接光part2：サンプリングを組み合わせてノイズを減らす (Next Event Estimation, Multiple Importance Sampling)">MIS</a>、<a href="/blog/2026/07/30/three-point-form-pt.html" title="3点形式でパストレーサーを動かしてみる">3点形式</a>、<a href="/blog/2026/08/26/path-integral-pt.html" title="光源・視点双方からの経路を接続するパストレーサー（経路積分）">経路積分</a></li>
+<li><strong>Part 1：複数経路でMIS適用</strong>　←本記事</li>
+<li><a href="/blog/2026/09/30/bidirectional-pt-mis.html" title="双方向パストレ Part 1：複数経路でMIS適用">Part 2：多少の最適化</a></li>
 </ul>
 <h2 id="双方向パストレーシングの概要"><a href="#双方向パストレーシングの概要" class="headerlink" title="双方向パストレーシングの概要"></a>双方向パストレーシングの概要</h2><p>&nbsp;<a href="/blog/2026/08/26/path-integral-pt.html" title="光源・視点双方からの経路を接続するパストレーサー（経路積分）">経路積分の確認時</a>にも光源・視点の双方からシーンを追跡したので一応双方向といえないこともない、が単に終端頂点同士を接続して経路を1つ生成しただけなのであまり効率はよくなかった。</p>
 <p>いわゆる実際の双方向パストレでは途中の頂点同士も結んで複数の経路を一度に生成する。
@@ -604,6 +609,8 @@ $$</p>
                     <hr style="margin:48px 0 8px">
                     <ul class="pager" style="display:flex; flex-direction:row; column-gap:8px">
                         
+                            <li class="previous" style="flex: 1 50%; text-align:left"><a href="/blog/2026/10/08/bidirectional-pt-opt.html"><span class="glyphicon glyphicon-chevron-left"></span>次：双方向パストレ Part 2：多少の最適化</a></li>
+                        
                         
                             <li class="next" style="flex: 1 50%; text-align:right"><a href="/blog/2026/09/04/pentomino-sat.html">前：ペントミノパズルをSATソルバで解く<span class="glyphicon glyphicon-chevron-right"></span></a></li>
                         
@@ -619,14 +626,14 @@ $$</p>
                 <div class="related-posts">
                     <hr>
                     <h3>関連記事</h3>
-                    <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/05/12/3d-obj-format.html" title="Processing(Java)で.objファイル読み込み" rel="bookmark">Processing(Java)で.objファイル読み込み</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/05/12/3d-ply-format.html" title="Processing(Java)で.plyファイル読み込み" rel="bookmark">Processing(Java)で.plyファイル読み込み</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/02/07/aabb-tree.html" title="AABBTreeを組み込んで、レイトレでポリゴン描画" rel="bookmark">AABBTreeを組み込んで、レイトレでポリゴン描画</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2026/01/07/anisotropic-reflection.html" title="PBRマテリアルの異方性反射" rel="bookmark">PBRマテリアルの異方性反射</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2009/09/11/aobench-in-cuda.html" title="CUDAでAO bench" rel="bookmark">CUDAでAO bench</a></h3></div></li></ul>
+                    <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/05/12/3d-ply-format.html" title="Processing(Java)で.plyファイル読み込み" rel="bookmark">Processing(Java)で.plyファイル読み込み</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/05/12/3d-obj-format.html" title="Processing(Java)で.objファイル読み込み" rel="bookmark">Processing(Java)で.objファイル読み込み</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/02/07/aabb-tree.html" title="AABBTreeを組み込んで、レイトレでポリゴン描画" rel="bookmark">AABBTreeを組み込んで、レイトレでポリゴン描画</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2026/01/07/anisotropic-reflection.html" title="PBRマテリアルの異方性反射" rel="bookmark">PBRマテリアルの異方性反射</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2009/09/11/aobench-in-cuda.html" title="CUDAでAO bench" rel="bookmark">CUDAでAO bench</a></h3></div></li></ul>
                 </div>
 
                 <!-- Recent posts -->
                 <div class="recent-posts">
                     <hr>
                     <h3>新着記事</h3>
-                    <ul class="recent_posts"><li class="recent_post"><a href="/blog/2026/09/30/bidirectional-pt-mis.html">双方向パストレ Part 1：複数経路でMIS適用</a></li><li class="recent_post"><a href="/blog/2026/09/04/pentomino-sat.html">ペントミノパズルをSATソルバで解く</a></li><li class="recent_post"><a href="/blog/2026/08/26/path-integral-pt.html">光源・視点双方からの経路を接続するパストレーサー（経路積分）</a></li><li class="recent_post"><a href="/blog/2026/07/30/three-point-form-pt.html">3点形式でパストレーサーを動かしてみる</a></li><li class="recent_post"><a href="/blog/2026/06/11/make-obj-dir.html">【Makefile】中間ディレクトリを作成するターゲットの指定方法</a></li></ul>
+                    <ul class="recent_posts"><li class="recent_post"><a href="/blog/2026/10/08/bidirectional-pt-opt.html">双方向パストレ Part 2：多少の最適化</a></li><li class="recent_post"><a href="/blog/2026/09/30/bidirectional-pt-mis.html">双方向パストレ Part 1：複数経路でMIS適用</a></li><li class="recent_post"><a href="/blog/2026/09/04/pentomino-sat.html">ペントミノパズルをSATソルバで解く</a></li><li class="recent_post"><a href="/blog/2026/08/26/path-integral-pt.html">光源・視点双方からの経路を接続するパストレーサー（経路積分）</a></li><li class="recent_post"><a href="/blog/2026/07/30/three-point-form-pt.html">3点形式でパストレーサーを動かしてみる</a></li></ul>
                 </div>
             </div>
 
