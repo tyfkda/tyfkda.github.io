@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="100%" style="max-width: 480px; background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#455a64"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+
+  <!-- コーンの塗りつぶし（フィルム〜ピンホール〜右側） -->
+  <polygon points="125,201 125,249 325,145" fill="#fff3e0" opacity="0.8"/>
+  <polygon points="325,145 387.1,112.7 392.4,126.1" fill="#e3f2fd" opacity="0.7"/>
+
+  <!-- カメラ正面方向（光軸） -->
+  <line x1="85" y1="145" x2="435" y2="145" stroke="#78909c" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+
+  <!-- フィルムと光軸の直角マーク -->
+  <polyline points="125,161 141,161 141,145" fill="none" stroke="#78909c" stroke-width="1.5"/>
+
+  <!-- 垂直距離 z = 1 の寸法線 -->
+  <line x1="125" y1="100" x2="325" y2="100" stroke="#546e7a" stroke-width="1.5" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+  <line x1="125" y1="90" x2="125" y2="140" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <rect x="193" y="85" width="64" height="26" fill="#ffffff" opacity="0.92"/>
+  <text x="225" y="105" font-size="19" font-weight="bold" font-style="italic" text-anchor="middle" fill="#37474f">z = 1</text>
+
+  <!-- 仮想フィルム面 -->
+  <line x1="125" y1="62" x2="125" y2="295" stroke="#37474f" stroke-width="3.5"/>
+  <text x="125" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#263238">仮想フィルム</text>
+  <text x="125" y="53" font-size="16" text-anchor="middle" fill="#455a64">(面積 <tspan font-style="italic" font-weight="bold">A</tspan><tspan font-size="12" dy="3">film</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- フィルム上の微小面積 dA_film -->
+  <line x1="125" y1="201" x2="125" y2="249" stroke="#e65100" stroke-width="7"/>
+  <circle cx="125" cy="225" r="4.5" fill="#e65100"/>
+  <rect x="3" y="195" width="114" height="60" rx="8" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.5"/>
+  <text x="60" y="219" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#e65100">フィルム面積変換</text>
+  <text x="60" y="244" font-size="19" font-weight="bold" font-style="italic" text-anchor="middle" fill="#bf360c">dA<tspan font-size="13" font-style="normal" dy="4">film</tspan></text>
+
+  <!-- ピンホール側の角度 θ_cam -->
+  <path d="M 263,145 A 62,62 0 0,0 267.4,168.0" fill="none" stroke="#e65100" stroke-width="2"/>
+  <text x="256" y="167" font-size="18" font-weight="bold" font-style="italic" text-anchor="end" fill="#e65100">θ<tspan font-size="13" font-style="normal" dy="4">cam</tspan></text>
+
+  <!-- コーンの境界線（破線）と中心レイ -->
+  <line x1="125" y1="201" x2="392.4" y2="126.1" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="125" y1="249" x2="387.1" y2="112.7" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="125" y1="225" x2="390.0" y2="119.0" stroke="#263238" stroke-width="2.2"/>
+
+  <!-- 立体角 dω（ピンホール壁 x=325 より右側に配置） -->
+  <path d="M 325,145 L 371.1,121.0 A 52,52 0 0,1 375.1,131.0 Z" fill="#90caf9" opacity="0.8"/>
+  <path d="M 371.1,121.0 A 52,52 0 0,1 375.1,131.0" fill="none" stroke="#1565c0" stroke-width="3"/>
+  <text x="398" y="128" font-size="20" font-weight="bold" font-style="italic" fill="#0d47a1">dω</text>
+
+  <!-- ピンホール（遮光壁と開口部） -->
+  <line x1="325" y1="62" x2="325" y2="133" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+  <line x1="325" y1="157" x2="325" y2="275" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="325" cy="145" r="5" fill="#1565c0"/>
+  <text x="325" y="302" font-size="17" font-weight="bold" text-anchor="middle" fill="#263238">ピンホール（視点）</text>
+
+  <!-- 距離 r = 1 / cos θ_cam の補助線と両矢印（遮光壁との交差部に白縁を入れて視認性を確保） -->
+  <line x1="128" y1="232" x2="144" y2="272" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="327" y1="151" x2="344" y2="192" stroke="#ffffff" stroke-width="5"/>
+  <line x1="327" y1="151" x2="344" y2="192" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="141.3" y1="265.8" x2="341.3" y2="185.8" stroke="#ffffff" stroke-width="6"/>
+  <line x1="141.3" y1="265.8" x2="341.3" y2="185.8" stroke="#546e7a" stroke-width="1.5" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+  <rect x="172" y="232" width="152" height="25" rx="4" fill="#ffffff" opacity="0.9" transform="rotate(-21.8, 248, 245)"/>
+  <text x="248" y="250" font-size="17" font-weight="bold" font-style="italic" text-anchor="middle" fill="#263238" transform="rotate(-21.8, 248, 245)">
+    r = 1 / <tspan font-style="normal">cos</tspan> θ<tspan font-size="12" font-style="normal" dy="3">cam</tspan>
+  </text>
+</svg>

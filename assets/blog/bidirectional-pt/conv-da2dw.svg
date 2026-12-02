@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="100%" style="max-width: 480px; background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#455a64"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+
+  <!-- 立体角コーンの塗りつぶし（ピンホール〜頂点y_s） -->
+  <polygon points="65,240 288,116.3 336,146.3" fill="#e3f2fd" opacity="0.65"/>
+
+  <!-- カメラ正面方向（光軸） -->
+  <line x1="30" y1="240" x2="255" y2="240" stroke="#78909c" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <text x="262" y="246" font-size="17" font-weight="bold" fill="#546e7a">カメラ正面方向</text>
+
+  <!-- コーンの境界線（破線）と中心レイ -->
+  <line x1="65" y1="240" x2="288" y2="116.3" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="65" y1="240" x2="336" y2="146.3" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <line x1="65" y1="240" x2="310" y2="130" stroke="#263238" stroke-width="2.2"/>
+
+  <!-- 立体角 dω -->
+  <path d="M 65,240 L 128.0,205.1 A 72,72 0 0,1 133.0,216.5 Z" fill="#90caf9" opacity="0.8"/>
+  <path d="M 128.0,205.1 A 72,72 0 0,1 133.0,216.5" fill="none" stroke="#1565c0" stroke-width="3"/>
+  <line x1="176" y1="254" x2="132" y2="215" stroke="#ffffff" stroke-width="4.5"/>
+  <line x1="176" y1="254" x2="132" y2="215" stroke="#1565c0" stroke-width="1.5"/>
+  <rect x="156" y="254" width="116" height="58" rx="8" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5"/>
+  <text x="214" y="277" font-size="15" font-weight="bold" text-anchor="middle" fill="#1565c0">立体角変換</text>
+  <text x="214" y="302" font-size="19" font-weight="bold" font-style="italic" text-anchor="middle" fill="#0d47a1">dω</text>
+
+  <!-- ピンホール（遮光壁と開口部） -->
+  <line x1="65" y1="135" x2="65" y2="227" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+  <line x1="65" y1="253" x2="65" y2="282" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="65" cy="240" r="5" fill="#1565c0"/>
+  <text x="80" y="306" font-size="17" font-weight="bold" text-anchor="middle" fill="#263238">ピンホール（視点）</text>
+
+  <!-- ピンホールから頂点 y_s までの距離 dist の寸法線 -->
+  <line x1="50.3" y1="207.2" x2="295.3" y2="97.2" stroke="#546e7a" stroke-width="1.5" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)"/>
+  <line x1="65" y1="240" x2="47" y2="200" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="310" y1="130" x2="292" y2="90" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <rect x="142" y="136" width="60" height="26" fill="#ffffff" opacity="0.92" transform="rotate(-24.2, 172, 149)"/>
+  <text x="172" y="156" font-size="19" font-weight="bold" font-style="italic" text-anchor="middle" fill="#37474f" transform="rotate(-24.2, 172, 149)">dist</text>
+
+  <!-- シーン表面と 頂点 y_s の微小面積 dA(y_s) -->
+  <line x1="260" y1="98.8" x2="360" y2="161.3" stroke="#78909c" stroke-width="3"/>
+  <line x1="288" y1="116.3" x2="336" y2="146.3" stroke="#2e7d32" stroke-width="7"/>
+  <circle cx="310" cy="130" r="5" fill="#2e7d32"/>
+  <text x="312" y="112" font-size="21" font-weight="bold" font-style="italic" fill="#1b5e20">y<tspan font-size="15" dy="4">s</tspan></text>
+
+  <!-- 頂点微小面積ラベルボックス（dist矢印の右端 x=295 より右側に離して配置） -->
+  <rect x="322" y="28" width="132" height="60" rx="8" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/>
+  <text x="388" y="52" font-size="15" font-weight="bold" text-anchor="middle" fill="#2e7d32">頂点微小面積</text>
+  <text x="388" y="77" font-size="19" font-weight="bold" font-style="italic" text-anchor="middle" fill="#1b5e20">dA(y<tspan font-size="13" dy="4">s</tspan><tspan dy="-4">)</tspan></text>
+  <line x1="368" y1="88" x2="332" y2="141" stroke="#2e7d32" stroke-width="1.5"/>
+
+  <!-- 頂点 y_s の法線と角度 θ_p -->
+  <line x1="310" y1="130" x2="268.7" y2="196.1" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="284" y="210" font-size="18" font-weight="bold" fill="#2e7d32">法線</text>
+
+  <path d="M 264.4,150.5 A 50,50 0 0,0 283.5,172.4" fill="none" stroke="#2e7d32" stroke-width="2"/>
+  <text x="246" y="178" font-size="19" font-weight="bold" font-style="italic" fill="#2e7d32">θ<tspan font-size="13" dy="4">p</tspan></text>
+</svg>

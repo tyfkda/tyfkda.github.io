@@ -6,7 +6,7 @@
   <link href="https://tyfkda.github.io/atom.xml" rel="self"/>
   
   <link href="https://tyfkda.github.io/"/>
-  <updated>2026-10-08T10:28:17.287Z</updated>
+  <updated>2026-12-02T13:38:54.342Z</updated>
   <id>https://tyfkda.github.io/</id>
   
   <author>
@@ -17,11 +17,28 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
+    <title>双方向パストレ Part 3：視点との接続</title>
+    <link href="https://tyfkda.github.io/blog/2026/12/02/bidirectional-pt-eye-connect.html"/>
+    <id>https://tyfkda.github.io/blog/2026/12/02/bidirectional-pt-eye-connect.html</id>
+    <published>2026-12-02T10:00:00.000Z</published>
+    <updated>2026-12-02T13:38:54.342Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;双方向パストレ第３弾、わからないので後回しにしていた視点との接続を実装する。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="graphics" scheme="https://tyfkda.github.io/tags/graphics/"/>
+    
+  </entry>
+  
+  <entry>
     <title>双方向パストレ Part 2：多少の最適化</title>
     <link href="https://tyfkda.github.io/blog/2026/10/08/bidirectional-pt-opt.html"/>
     <id>https://tyfkda.github.io/blog/2026/10/08/bidirectional-pt-opt.html</id>
     <published>2026-10-08T10:00:00.000Z</published>
-    <updated>2026-10-08T10:28:17.287Z</updated>
+    <updated>2026-12-02T13:38:54.343Z</updated>
     
     
     <summary type="html">&lt;p&gt;Part1で一応双方向パストレを動かせるようになったけど、アルゴリズムや数式の理解を中心にしていたためかなり愚直に計算していた。
@@ -38,7 +55,7 @@
     <link href="https://tyfkda.github.io/blog/2026/09/30/bidirectional-pt-mis.html"/>
     <id>https://tyfkda.github.io/blog/2026/09/30/bidirectional-pt-mis.html</id>
     <published>2026-09-30T10:00:00.000Z</published>
-    <updated>2026-10-08T10:00:37.150Z</updated>
+    <updated>2026-12-02T13:38:54.343Z</updated>
     
     
     <summary type="html">&lt;p&gt;光輸送問題・レンダリング方程式を体得するため、3点形式で表して解いてみたり、経路積分で描画してみて多少は理解が深まった。
@@ -93,7 +110,7 @@
     <link href="https://tyfkda.github.io/blog/2026/07/30/three-point-form-pt.html"/>
     <id>https://tyfkda.github.io/blog/2026/07/30/three-point-form-pt.html</id>
     <published>2026-07-30T10:00:00.000Z</published>
-    <updated>2026-09-30T09:22:49.965Z</updated>
+    <updated>2026-10-27T01:57:57.855Z</updated>
     
     
     <summary type="html">&lt;p&gt;双方向パストレーシングを理解したいんだけど全体を一度に理解するのは難しい。
@@ -172,24 +189,6 @@
     <category term="graphics" scheme="https://tyfkda.github.io/tags/graphics/"/>
     
     <category term="probability" scheme="https://tyfkda.github.io/tags/probability/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>PBRマテリアルの異方性反射</title>
-    <link href="https://tyfkda.github.io/blog/2026/01/07/anisotropic-reflection.html"/>
-    <id>https://tyfkda.github.io/blog/2026/01/07/anisotropic-reflection.html</id>
-    <published>2026-01-07T10:00:00.000Z</published>
-    <updated>2026-05-26T02:17:40.734Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;今まで異方性反射というのがなんなのか・必要性をあまり理解してなかったが、磨かれた金属といった質感表現に必要らしい。
-以前&lt;a href=&quot;/blog/2025/06/06/pbr-material-pathtracer.html&quot; title=&quot;PBRマテリアルでパストレーシングしてみた！(Disney Principled BRDF)&quot;&gt;PBRマテリアル&lt;/a&gt;を試したときはラフネスとメタリックだけしか扱わなかったが、追加してみた。&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="graphics" scheme="https://tyfkda.github.io/tags/graphics/"/>
     
   </entry>
   

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- Head tag -->
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--Description-->
+    
+        <meta name="description" content="双方向パストレ第３弾、わからないので後回しにしていた視点との接続を実装する。">
+    
+
+    <!--Author-->
+    
+        <meta name="author" content="tyfkda">
+    
+
+    <!--Open Graph Title-->
+    
+        <meta property="og:title" content="双方向パストレ Part 3：視点との接続"/>
+    
+
+    <!--Open Graph Description-->
+    
+
+    <!--Open Graph Site Name-->
+    <meta property="og:site_name" content="Kludge Factory"/>
+
+    <!--Type page-->
+    
+        <meta property="og:type" content="article" />
+    
+
+    <!--Page Cover-->
+    
+
+        <meta name="twitter:card" content="summary" />
+    
+
+    <!-- Title -->
+    
+    <title>双方向パストレ Part 3：視点との接続 - Kludge Factory</title>
+
+    <link rel="alternative" href="/atom.xml" title="Kludge Factory" type="application/atom+xml">
+
+    <!-- Bootstrap Core CSS -->
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    <!-- Custom Fonts -->
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="//fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="//fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    <script src="//oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="//oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Canonical link -->
+    <link rel="canonical" href="https://tyfkda.github.io/blog/2026/12/02/bidirectional-pt-eye-connect.html"/>
+
+    <!-- Gallery -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.css" type="text/css" rel="stylesheet" />
+
+    <!-- Google Analytics -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4XZBJ9Y9SG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4XZBJ9Y9SG');
+</script>
+
+
+
+    <!-- favicon -->
+    
+    <link rel="icon" href="/favicon.ico">
+    
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" integrity="sha384-WcoG4HRXMzYzfCgiyfrySxx90XSl2rxY5mnVY5TwtWE6KLrArNKn0T/mOgNL0Mmi" crossorigin="anonymous">
+    <style>
+        .katex {
+            text-wrap: nowrap;
+        }
+    </style>
+
+    <!-- The loading of KaTeX is deferred to speed up page rendering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" integrity="sha384-J+9dG2KMoiR9hqcFao0IBLwxt6zpcyN68IgwzsCSkbreXUjmNVRhPFTssqdSGjwQ" crossorigin="anonymous"></script>
+
+    <!-- To automatically render math in text elements, include the auto-render extension: -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body, {demiliters: [
+    // {left: '$', right: '$', display: false},
+    {left: '$$', right: '$$', display: true},
+    // {left: '\\[', right: '\\]', display: true},
+    {left: '\\(', right: '\\)', display: false},
+
+    // {left: '\\begin{equation}', right: '\\end{equation}', display: true},
+    // {left: '\\begin{align}', right: '\\end{align}', display: true},
+    // {left: '\\begin{alignat}', right: '\\end{alignat}', display: true},
+    // {left: '\\begin{gather}', right: '\\end{gather}', display: true},
+    // {left: '\\begin{CD}', right: '\\end{CD}', display: true},
+    // {left: '\\begin{eqnarray*}', right: '\\end{eqnarray*}', display: true},
+
+]}
+);"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+    <!-- Menu -->
+    <!-- Navigation -->
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">Kludge Factory</a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right">
+                
+                    <li>
+                        <a href="/blog/gallery">
+                            
+                                Gallery
+                            
+                        </a>
+                    </li>
+                
+                    <li>
+                        <a href="/blog/archive/">
+                            
+                                Archives
+                            
+                        </a>
+                    </li>
+                
+                    <li>
+                        <a href="/tags">
+                            
+                                Tags
+                            
+                        </a>
+                    </li>
+                
+            </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+    <!-- /.container -->
+</nav>
+
+    <!-- Main Content -->
+    <!-- Page Header -->
+<!-- Set your background image for this header in your post front-matter: cover -->
+
+<header class="intro-header" style="background-image: url('/assets/img/home-bg.jpeg')">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <h1>双方向パストレ Part 3：視点との接続</h1>
+                    
+                    <span class="meta">
+                        <!-- Date and Author -->
+                        
+                        
+                            2026-12-02
+                        
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Post Content -->
+<article>
+    <div class="container">
+        <div class="row">
+
+            <!-- Tags and categories -->
+           
+                <div class="col-lg-4 col-md-5 post-tags">
+                    
+                        
+
+
+<a href="/tags/graphics/">#graphics</a>
+
+
+                    
+                </div>
+                <div class="col-lg-4 col-md-5 post-categories">
+                    
+                </div>
+            
+
+            <!-- Gallery -->
+            
+
+            <!-- Post Main Content -->
+            <div class="col-lg-9 col-md-9">
+                <p>双方向パストレ第３弾、わからないので後回しにしていた視点との接続を実装する。</p>
+<span id="more"></span>
+
+<h4 id="双方向パストレ：シリーズ目次"><a href="#双方向パストレ：シリーズ目次" class="headerlink" title="双方向パストレ：シリーズ目次"></a>双方向パストレ：シリーズ目次</h4><ul>
+<li>前提内容：<a href="/blog/2025/11/10/pt-nee-mis.html" title="パストレーサーで直接光part2：サンプリングを組み合わせてノイズを減らす (Next Event Estimation, Multiple Importance Sampling)">MIS</a>、<a href="/blog/2026/07/30/three-point-form-pt.html" title="3点形式でパストレーサーを動かしてみる">3点形式</a>、<a href="/blog/2026/08/26/path-integral-pt.html" title="光源・視点双方からの経路を接続するパストレーサー（経路積分）">経路積分</a>、<a href="/blog/2025/12/16/light-tracing.html" title="ライトトレーシングが完全に一致した（拡散反射に限り）">ライトトレーシング</a></li>
+<li><a href="/blog/2026/09/30/bidirectional-pt-mis.html" title="双方向パストレ Part 1：複数経路でMIS適用">Part 1：複数経路でMIS適用</a></li>
+<li><a href="/blog/2026/10/08/bidirectional-pt-opt.html" title="双方向パストレ Part 2：多少の最適化">Part 2：多少の最適化</a></li>
+<li><strong>Part 3：視点との接続</strong>　←本記事</li>
+</ul>
+<h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>光源から追跡した部分経路と視点からのものとを、それぞれの頂点同士を結んで経路を生成する双方向パストレをPart 1で動かした。
+ただその際に視点自体には接続していなかったので、せっかく光源側からコースティクスの落ちる領域を効率的に探せても活かせないという問題があった。</p>
+<p>以前にライトトレーシングの手法での視点接続でもちゃんと絵が出力できることを確認したので、それを双方向パストレの多重重点的サンプリング（MIS）の枠組みにうまく組み込めればいいことになる。</p>
+<h3 id="カメラ内部の係数"><a href="#カメラ内部の係数" class="headerlink" title="カメラ内部の係数"></a>カメラ内部の係数</h3><p>視点と結ぶ際にはその経路で運ばれる光の影響を計算する必要があり、その際にカメラ内部の係数が必要となる。
+これは<a href="/blog/2025/12/16/light-tracing.html#%E3%82%AB%E3%83%A1%E3%83%A9%E5%86%85%E9%83%A8%E3%81%AE%E4%BF%82%E6%95%B0" title="ライトトレーシングが完全に一致した（拡散反射に限り）">ライトレの時</a>と同じものになる。</p>
+<h3 id="視点接続経路の確率密度"><a href="#視点接続経路の確率密度" class="headerlink" title="視点接続経路の確率密度"></a>視点接続経路の確率密度</h3><p>視点と接続せずとも正しく動いていたところに、視点接続経路の影響をそのまま加えてしまうと過剰で明るくなってしまう。
+そこでMISに組み込むために経路の確率密度：より具体的には視点接続経路を1つ光源側での接続にずらすための確率密度（の比）が必要になる
+（視点より先は存在しないので逆方向はない）。</p>
+<p>経路をずらす確率密度に必要なものは、「視点から対象の頂点に到達する確率密度」となる。</p>
+<ul>
+<li>これは視点から放たれるプライマリレイの確率密度でも同じで、それによりMISに反映される</li>
+</ul>
+<h2 id="内容詳細"><a href="#内容詳細" class="headerlink" title="内容詳細"></a>内容詳細</h2><h3 id="カメラ内部の係数の導出"><a href="#カメラ内部の係数の導出" class="headerlink" title="カメラ内部の係数の導出"></a>カメラ内部の係数の導出</h3><p>光源側の頂点から視点に接続するには、通常の頂点同士の接続と同様に幾何項\(G\)を用いて計算できる（3点形式）。
+ただしそれだけでは不十分でその先の影響、 <strong>カメラ内のフィルムが受け取る影響</strong> を計算する必要がある。</p>
+<p>カメラ内部に仮想的なフィルムが平面状に配置されているものと想定すると、頂点\(y_s\)からピンホールを通ってフィルムが受ける光の影響は次の3ステップで計算できる：</p>
+<ol>
+<li>頂点\(y_s\)上の面積からピンホールへの立体角に変換（\(dA(y_s) \to d\omega\)）</li>
+<li>ピンホールの立体角からフィルム上の面積に変換（\(d\omega \to dA_{\text{film}}\)）</li>
+<li>フィルム全体に対する影響度（インポータンス \(W_e\) と幾何項 \(G\) の分離）</li>
+</ol>
+<h4 id="1-頂点-y-s-上の面積からピンホールへの立体角に変換（-dA-y-s-to-d-omega-）"><a href="#1-頂点-y-s-上の面積からピンホールへの立体角に変換（-dA-y-s-to-d-omega-）" class="headerlink" title="1. 頂点\(y_s\)上の面積からピンホールへの立体角に変換（\(dA(y_s) \to d\omega\)）"></a>1. 頂点\(y_s\)上の面積からピンホールへの立体角に変換（\(dA(y_s) \to d\omega\)）</h4><p><img src="/assets/blog/bidirectional-pt/conv-da2dw.svg" alt="面積から立体格への変換"></p>
+<p>頂点\(y_s\)上の微小面積\(dA(y_s)\)から距離\(\text{dist}\)離れたピンホールへ向かう光が張る微小立体角\(d\omega\)は、頂点\(y_s\)での法線とカメラ方向との角度を\(\theta_p\)とすると、</p>
+<p>$$
+\begin{align*}
+&amp;d\omega &#x3D; \frac{\cos\theta_p}{\text{dist}^2} dA(y_s) \\
+&amp;\therefore \frac{d\omega}{dA(y_s)} &#x3D; \frac{\cos\theta_p}{\text{dist}^2}
+\end{align*}
+$$</p>
+<h4 id="2-ピンホールの立体角からフィルム上の面積に変換（-d-omega-to-dA-text-film-）"><a href="#2-ピンホールの立体角からフィルム上の面積に変換（-d-omega-to-dA-text-film-）" class="headerlink" title="2. ピンホールの立体角からフィルム上の面積に変換（\(d\omega \to dA_{\text{film}}\)）"></a>2. ピンホールの立体角からフィルム上の面積に変換（\(d\omega \to dA_{\text{film}}\)）</h4><p><img src="/assets/blog/bidirectional-pt/conv-dw2dafilm.svg" alt="立体角からフィルム面積に変換"></p>
+<p>ピンホールとフィルムとの垂直距離が\(z&#x3D;1\)に置かれるものと仮定して、カメラ正面方向と入射方向との角度を\(\theta_{\text{cam}}\)とすると、ピンホールとフィルム上の点との距離\(r\)は\(1 &#x2F; \cos\theta_{\text{cam}}\)となる。</p>
+<p>ピンホールを通過した微小立体角\(d\omega\)の光束と、それが照らすフィルム上の微小面積\(dA_{\text{film}}\)の関係は、</p>
+<p>$$
+\begin{align*}
+&amp;d\omega &#x3D; \frac{\cos\theta_{\text{cam}}}{r^2} dA_{\text{film}} &#x3D; \cos^3\theta_{\text{cam}} dA_{\text{film}} \\
+&amp;\therefore \frac{dA_{\text{film}}}{d\omega} &#x3D; \frac{1}{\cos^3\theta_{\text{cam}}}
+\end{align*}
+$$</p>
+<h4 id="3-フィルム全体に対する影響度（インポータンス-W-e-と幾何項-G-の分離）"><a href="#3-フィルム全体に対する影響度（インポータンス-W-e-と幾何項-G-の分離）" class="headerlink" title="3. フィルム全体に対する影響度（インポータンス \(W_e\) と幾何項 \(G\) の分離）"></a>3. フィルム全体に対する影響度（インポータンス \(W_e\) と幾何項 \(G\) の分離）</h4><p>フィルム面（面積\(A_{\text{film}}\)）に入射する放射輝度\(L\)の平均を頂点\(y_s\)上の面積積分に変数変換すると、</p>
+<p>$$
+\begin{align*}
+\frac{1}{A_{\text{film}}} \int_{\text{film}} L \ dA_{\text{film}}
+ &amp;&#x3D; \frac{1}{A_{\text{film}}} \int_{\Omega} L \frac{dA_{\text{film}}}{d\omega} d\omega \\
+ &amp;&#x3D; \frac{1}{A_{\text{film}}} \int_{\mathcal{M}} L \frac{dA_{\text{film}}}{d\omega} \frac{d\omega}{dA(y_s)} dA(y_s) \\
+ &amp;&#x3D; \int_{\mathcal{M}} L \left(\frac{1}{A_{\text{film}}} \frac{dA_{\text{film}}}{d\omega} \frac{d\omega}{dA(y_s)}\right) dA(y_s)
+\end{align*}
+$$</p>
+<p>となる。ここで放射輝度\(L\)に掛かる係数にステップ1,2の結果を代入すると、</p>
+<p>$$
+\begin{align*}
+\frac{1}{A_{\text{film}}} \frac{dA_{\text{film}}}{d\omega} \frac{d\omega}{dA(y_s)} &amp;&#x3D; \frac{1}{A_{\text{film}}} \cdot \frac{1}{\cos^3\theta_{\text{cam}}} \cdot \frac{\cos\theta_p}{\text{dist}^2} \\
+ &amp;&#x3D; \frac{\cos\theta_p}{A_{\text{film}} \cos^3\theta_{\text{cam}} \text{dist}^2}
+\end{align*}
+$$</p>
+<p>が得られる。</p>
+<p>この式から頂点\(y_s\)とカメラ間の幾何項 \(G &#x3D; \cos\theta_p \cos\theta_{\text{cam}} &#x2F; \text{dist}^2\) を括り出すと、分子に補った \(\cos\theta_{\text{cam}}\) の分だけ分母の次数が1つ増えて4乗になる：</p>
+<p>$$
+\frac{\cos\theta_p}{A_{\text{film}} \cos^3\theta_{\text{cam}} \text{dist}^2} &#x3D; \underbrace{\frac{1}{A_{\text{film}} \cos^4\theta_{\text{cam}}}}_{\text{インポータンス } W_e} \cdot \underbrace{\frac{\cos\theta_p \cos\theta_{\text{cam}}}{\text{dist}^2}}_{\text{幾何項 } G}
+$$</p>
+<p>このカメラ固有の係数\(W_e\)がセンサーの感度を表すもので、 <strong>インポータンス</strong> と呼ぶ。</p>
+<ul>
+<li>「インポータンス」という名前はわかりにくいね…重点的サンプリングもあることだし…</li>
+</ul>
+<h3 id="視点からの確率密度"><a href="#視点からの確率密度" class="headerlink" title="視点からの確率密度"></a>視点からの確率密度</h3><p>MISの重み計算で必要となる「視点から発するプライマリレイがシーン上の頂点\(y_s\)に到達する確率密度」を考える。
+実はこれは、先ほどのカメラ内部の係数の3ステップを逆向きにたどるだけで計算できる。</p>
+<p>確率の保存則：\(p_A(y_s)\ dA(y_s) &#x3D; p_\omega(\omega)\ d\omega &#x3D; p_{\text{film}}\ dA_{\text{film}}\)より、確率密度の変換では測度の変換比が逆向きに掛かるため、</p>
+<p>$$
+p_A(y_s) &#x3D; \frac{1}{A_{\text{film}}} \cdot \frac{dA_{\text{film}}}{d\omega} \cdot \frac{d\omega}{dA(y_s)} &#x3D; W_e \cdot G
+$$</p>
+<p>となり、先ほど求めたカメラへの接続係数と完全に一致する！</p>
+<h4 id="投影立体角PDFによる統一的な扱い"><a href="#投影立体角PDFによる統一的な扱い" class="headerlink" title="投影立体角PDFによる統一的な扱い"></a>投影立体角PDFによる統一的な扱い</h4><p>通常の頂点から次の頂点へ進む際の面積PDF \(p_A\) は、立体角PDF \(p_\omega\) を出射側の \(\cos\theta_{\text{out}}\) で割った <strong>投影立体角PDF</strong> \(p_{\omega^\perp} &#x3D; p_\omega &#x2F; \cos\theta_{\text{out}}\) を用いると、幾何項 \(G\) を使って次のように表せる：</p>
+<p>$$
+p_A &#x3D; p_{\omega^\perp} \cdot G
+$$</p>
+<p>これを拡散反射面とピンホールカメラに当てはめると、それぞれ以下のようになる：</p>
+<table>
+<thead>
+<tr>
+<th align="left">頂点の種類</th>
+<th align="center">立体角PDF \(p_\omega\)</th>
+<th align="center">投影立体角PDF \(p_{\omega^\perp}\)</th>
+<th align="center">面積PDF \(p_A\)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">拡散反射面</td>
+<td align="center">\(\dfrac{\cos\theta_{\text{out}}}{\pi}\)</td>
+<td align="center">\(\dfrac{1}{\pi}\)</td>
+<td align="center">\(\dfrac{1}{\pi} \cdot G\)</td>
+</tr>
+<tr>
+<td align="left">ピンホールカメラ</td>
+<td align="center">\(\dfrac{1}{A_{\text{film}} \cos^3\theta_{\text{cam}}}\)</td>
+<td align="center">\(\dfrac{1}{A_{\text{film}} \cos^4\theta_{\text{cam}}} \ (&#x3D; W_e)\)</td>
+<td align="center">\(W_e \cdot G\)</td>
+</tr>
+</tbody></table>
+<p>ピンホールカメラの投影立体角PDFはインポータンス \(W_e\) と一致する。
+この性質を利用することで実装上もカメラ頂点と通常の頂点を区別せず、同じ式で面積PDFやスループットを計算できるようになる。</p>
+<ul>
+<li>Veach論文8.2.2.2の後の<strong>投影された立体角に関する密度</strong>節、また10.2数学的公式化の<strong>密度</strong>節に書かれている</li>
+</ul>
+<h3 id="ロシアンルーレットの確率は頂点情報から決定すべし"><a href="#ロシアンルーレットの確率は頂点情報から決定すべし" class="headerlink" title="ロシアンルーレットの確率は頂点情報から決定すべし"></a>ロシアンルーレットの確率は頂点情報から決定すべし</h3><p>実装中にリファレンス画像との明るさの違いが1%ほどあり、これは誤差では済ませられないだろうと調べたが原因が分からずに苦労した。
+散々探し回った結果、シーン追跡時のロシアンルーレット（以下RR）に問題があった。</p>
+<p>元のコードで分散を抑えるために経路追跡で反射回数<code>depth</code>が少ない場合RRによる打ち切りをしないようにする処理が行われていたのをそのまま使っていた。
+単方向のパストレやライトレでは問題ないが、双方向の場合にはこれが問題になる。
+反射の深さといったその頂点自体に直接関係しない情報を使ってRRの確率を変えてしまうと、サンプリング戦略間で不整合が生じてバイアスの原因となってしまう。</p>
+<p>対策としてはアルベドなどその頂点に関するローカルな情報だけを用いてRRの確率を決定する必要がある。</p>
+<ul>
+<li>これは視点接続に限らずPart 1の段階時点にも対処が必要</li>
+</ul>
+<h2 id="コード"><a href="#コード" class="headerlink" title="コード"></a>コード</h2><h3 id="radiance-メイン関数からピクセル単位で呼び出される主要関数"><a href="#radiance-メイン関数からピクセル単位で呼び出される主要関数" class="headerlink" title="radiance: メイン関数からピクセル単位で呼び出される主要関数"></a>radiance: メイン関数からピクセル単位で呼び出される主要関数</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">radiance</span><span class="params">(<span class="type">const</span> Camera&amp; camera, <span class="type">int</span> x, <span class="type">int</span> y, <span class="type">unsigned</span> <span class="type">short</span> *Xi, Vec* film)</span></span>&#123;</span><br><span class="line">  Ray primaryRay = camera.<span class="built_in">generateRay</span>(x, y, Xi);</span><br><span class="line">  vector&lt;Vertex&gt; eyeSubpath = <span class="built_in">generateEyeSubpath</span>(camera, primaryRay, Xi);</span><br><span class="line">  <span class="type">int</span> ne = eyeSubpath.<span class="built_in">size</span>();</span><br><span class="line">  vector&lt;Vertex&gt; lightSubpath = <span class="built_in">generateLightSubpath</span>(Xi);</span><br><span class="line">  <span class="type">int</span> nl = lightSubpath.<span class="built_in">size</span>();</span><br><span class="line"></span><br><span class="line">  <span class="type">int</span> pixelindex = (camera.h - y - <span class="number">1</span>) * camera.w + x;</span><br><span class="line">  <span class="function">Vec <span class="title">color</span><span class="params">(<span class="number">0</span>)</span></span>;</span><br><span class="line"></span><br><span class="line">  ...</span><br><span class="line"></span><br><span class="line">  <span class="comment">// --- 2. 部分経路同士の頂点をつなげる(拡散反射面 DIFF 同士・または視点頂点) ---</span></span><br><span class="line">  <span class="keyword">for</span> (<span class="type">int</span> s = <span class="number">0</span>; s &lt; nl; ++s) &#123;</span><br><span class="line">    <span class="type">const</span> Vertex&amp; ys = lightSubpath[s];</span><br><span class="line">    <span class="keyword">if</span> (ys.refl != DIFF)</span><br><span class="line">      <span class="keyword">continue</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 視点頂点（t = 0）との接続</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">auto</span> conn = <span class="built_in">connectToEye</span>(ys, camera, Xi)) &#123;</span><br><span class="line">      <span class="type">double</span> weight = <span class="built_in">calculatePathWeight</span>(lightSubpath, s, eyeSubpath, <span class="number">0</span>, conn-&gt;ys_pdf_rev, conn-&gt;zt_pdf_rev);</span><br><span class="line">      <span class="type">int</span> pidx = (camera.h - conn-&gt;iy - <span class="number">1</span>) * camera.w + conn-&gt;ix;</span><br><span class="line">      film[pidx] = film[pidx] + conn-&gt;c * weight;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> t = <span class="number">1</span>; t &lt; ne; ++t) &#123;</span><br><span class="line">      <span class="type">const</span> Vertex&amp; zt = eyeSubpath[t];</span><br><span class="line">      <span class="keyword">if</span> (zt.refl != DIFF)</span><br><span class="line">        <span class="keyword">continue</span>;</span><br><span class="line"></span><br><span class="line">      <span class="comment">// その他一般頂点同士の接続</span></span><br><span class="line">      <span class="keyword">if</span> (<span class="keyword">auto</span> conn = <span class="built_in">connectVertices</span>(ys, zt, Xi)) &#123;</span><br><span class="line">        <span class="type">double</span> weight = <span class="built_in">calculatePathWeight</span>(lightSubpath, s, eyeSubpath, t, conn-&gt;ys_pdf_rev, conn-&gt;zt_pdf_rev);</span><br><span class="line">        color = color + conn-&gt;c * weight;</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  film[pixelindex] = film[pixelindex] + color;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>視点と接続していなかった時にはピクセルの色を返していたが、接続するようにした場合には画像全体に書き込む可能性があるため、出力先ピクセル配列 <code>film</code> に書き込むようにする<ul>
+<li>並列化で競合しないようにするにはスレッドごとに分けてもらう必要がある</li>
+</ul>
+</li>
+<li>それもかねて引数に<code>camera</code>と(<code>x</code>, <code>y</code>)座標を渡してもらって、プライマリレイをこちらで生成</li>
+<li>光源側を<code>s</code>、視点側を<code>t</code>で二重ループさせて経路接続させているところの、<code>s</code>の各値に対する<code>t==0</code>が視点との接続に相当する<ul>
+<li><code>t&gt;=1</code>の頂点との接続計算とは別の計算：<code>connectToEye</code> を使うため、ループには含めずに外で処理</li>
+<li>視点に接続できる場合には接続のパラメータ（<code>Connection</code>）を受け取り、一般と同様に <code>calculatePathWeight</code> でMISの重みを計算する
+（逆方向確率密度<code>ys_pdf_rev</code>, <code>zt_pdf_rev</code>を渡す）</li>
+<li>影響を受けるピクセルはプライマリレイのとは異なる（(<code>conn-&gt;ix</code>, <code>conn-&gt;iy</code>)）</li>
+</ul>
+</li>
+</ul>
+<h3 id="generateEyeSubpath-視点部分経路の生成"><a href="#generateEyeSubpath-視点部分経路の生成" class="headerlink" title="generateEyeSubpath: 視点部分経路の生成"></a>generateEyeSubpath: 視点部分経路の生成</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function">vector&lt;Vertex&gt; <span class="title">generateEyeSubpath</span><span class="params">(<span class="type">const</span> Camera&amp; camera, <span class="type">const</span> Ray&amp; r, <span class="type">unsigned</span> <span class="type">short</span> *Xi)</span></span>&#123;</span><br><span class="line">  vector&lt;Vertex&gt; path;</span><br><span class="line">  path.<span class="built_in">reserve</span>(<span class="number">16</span>);</span><br><span class="line">  <span class="type">double</span> we = camera.<span class="built_in">evalImportance</span>(r);</span><br><span class="line">  <span class="keyword">auto</span>&amp; z0 = path.<span class="built_in">emplace_back</span>(camera.pos, camera.dir, PINHOLE_CAM, <span class="built_in">Vec</span>(we));</span><br><span class="line">  z0.pdf_rev = <span class="number">0.0</span>;  <span class="comment">// ピンホールカメラには到達しないため、逆向き確率密度は0</span></span><br><span class="line">  <span class="comment">// z0.mis_factor = 0.0;  // 初期値が0なので省略</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">traceScene</span>(r, Xi, &amp;path);</span><br><span class="line">  ...</span><br><span class="line">  <span class="keyword">return</span> path;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>Camera</code> とプライマリレイを引数に受け取る</li>
+<li>視点の開始頂点の<code>brdf</code>にインポータンス<code>we</code>をセットする<ul>
+<li>なんか意味的にはちょっと違和感あるが…（→雑記）</li>
+</ul>
+</li>
+<li>逆方向確率密度<code>pdf_rev</code>は<code>0.0</code>に初期化する</li>
+<li>部分経路<code>vector&lt;Vertex&gt;</code>を返すよう変更<ul>
+<li><code>generateLightSubpath</code>も同様に</li>
+</ul>
+</li>
+</ul>
+<h3 id="connectToEye-視点との接続処理"><a href="#connectToEye-視点との接続処理" class="headerlink" title="connectToEye: 視点との接続処理"></a>connectToEye: 視点との接続処理</h3><p>これが視点接続の主要パート！</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">Connection</span> &#123;</span><br><span class="line">  Vec c;              <span class="comment">// 経路の寄与</span></span><br><span class="line">  <span class="type">double</span> ys_pdf_rev;  <span class="comment">// zt -&gt; ys の逆方向面積PDF</span></span><br><span class="line">  <span class="type">double</span> zt_pdf_rev;  <span class="comment">// ys -&gt; zt の逆方向面積PDF (視点直接接続時は 0)</span></span><br><span class="line">  <span class="type">int</span> ix, iy;         <span class="comment">// 受け取るピクセル座標（視点頂点との接続時のみ）</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="function">optional&lt;Connection&gt; <span class="title">connectToEye</span><span class="params">(<span class="type">const</span> Vertex&amp; ys, <span class="type">const</span> Camera&amp; camera, <span class="type">unsigned</span> <span class="type">short</span> *Xi)</span> </span>&#123;</span><br><span class="line">  Vec d = camera.pos - ys.p;</span><br><span class="line">  <span class="type">double</span> dot_ys = ys.n.dot(d);</span><br><span class="line">  <span class="keyword">if</span> (dot_ys &lt;= <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">nullopt</span>;</span><br><span class="line">  <span class="type">double</span> dot_cam = -camera.dir.dot(d);</span><br><span class="line">  <span class="keyword">if</span> (dot_cam &lt;= <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">nullopt</span>;</span><br><span class="line">  <span class="type">double</span> dist = d.<span class="built_in">length</span>();</span><br><span class="line">  Vec dir = d * (<span class="number">1.0</span> / dist);</span><br><span class="line"></span><br><span class="line">  <span class="type">int</span> ix, iy;</span><br><span class="line">  <span class="type">double</span> we = camera.<span class="built_in">projectToFilm</span>(dir, &amp;ix, &amp;iy);</span><br><span class="line">  <span class="keyword">if</span> (we &lt;= <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">nullopt</span>;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// dを正規化してない状態で内積値を計算してるので余分に掛かっているdist^2を除算することで、</span></span><br><span class="line">  <span class="comment">// 幾何因子 G = (cosθo * cosθi&#x27;) / dist^2 を計算</span></span><br><span class="line">  <span class="type">double</span> G = (dot_ys * dot_cam) / <span class="built_in">pow</span>(dist, <span class="number">4</span>);</span><br><span class="line">  Vec c = ys.throughput.<span class="built_in">mult</span>(ys.brdf) * (we * G);</span><br><span class="line">  <span class="type">double</span> weight_rr = <span class="number">1.0</span>;</span><br><span class="line">  <span class="type">double</span> q = c.<span class="built_in">max</span>() / PATH_RUSSIAN_ROULETTE_THRESHOLD;</span><br><span class="line">  <span class="keyword">if</span> (q &lt; <span class="number">1</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="built_in">erand48</span>(Xi) &gt;= q)</span><br><span class="line">      <span class="keyword">return</span> <span class="literal">nullopt</span>;</span><br><span class="line">    weight_rr = <span class="number">1.0</span> / q;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> (!<span class="built_in">is_visible</span>(<span class="built_in">Ray</span>(ys.p, dir), dist))</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">nullopt</span>;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">return</span> Connection &#123;</span><br><span class="line">    .c = c * weight_rr,</span><br><span class="line">    .ys_pdf_rev = we * G,  <span class="comment">// 視点からの逆サンプリング面積PDF (p_omega_perp * G)</span></span><br><span class="line">    .zt_pdf_rev = <span class="number">0.0</span>,     <span class="comment">// ピンホールカメラには到達しないため 0</span></span><br><span class="line">    .ix = ix,</span><br><span class="line">    .iy = iy,</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>戻り値が<code>optional</code>で、接続できない<code>nullopt</code>・もしくは<code>Connection</code>を計算結果として返す</li>
+<li>視点頂点に接続できるかの判定：<ul>
+<li>頂点<code>ys</code>の法線方向と合っているか？</li>
+<li>カメラの正面方向と正対するか？</li>
+</ul>
+</li>
+<li><code>Camera::projectToFilm</code> でフィルム面に投影し、インポータンス<code>we</code>を計算する<ul>
+<li>視野角外の場合には<code>0</code>が返り無効となる</li>
+</ul>
+</li>
+<li>視点以外の頂点との経路接続と同様に、Part 2で行った経路RRで影響の少ない経路の計算を間引く</li>
+<li>出力のカラー<code>c</code>は、光源部分経路のスループット✖️BRDF✖️<code>we * G</code>で求める</li>
+<li>逆方向の確率密度も <code>we * G</code> で計算<ul>
+<li>視点頂点はRRがないので<code>ys_pdf_rev</code>にも含まれない</li>
+</ul>
+</li>
+<li>4乗をわかりやすさと記述の簡単のため<code>pow(dist, 4)</code>としているがそのままでは乗算に展開されず、させるにはgccオプション<code>-fno-math-errno</code>を追加する必要があるとか</li>
+</ul>
+<h3 id="connectVertices-視点以外の頂点の接続"><a href="#connectVertices-視点以外の頂点の接続" class="headerlink" title="connectVertices: 視点以外の頂点の接続"></a>connectVertices: 視点以外の頂点の接続</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function">optional&lt;Connection&gt; <span class="title">connectVertices</span><span class="params">(<span class="type">const</span> Vertex&amp; ys, <span class="type">const</span> Vertex&amp; zt, <span class="type">unsigned</span> <span class="type">short</span> *Xi)</span> </span>&#123;</span><br><span class="line">  ...</span><br><span class="line"></span><br><span class="line">  <span class="keyword">return</span> Connection &#123;</span><br><span class="line">    .c = c * weight_rr,</span><br><span class="line">    .ys_pdf_rev = zt.<span class="built_in">pdfOmegaPerp</span>() * G * zt.rr,  <span class="comment">// 頂点ysがztからサンプリングされた場合の面積PDF</span></span><br><span class="line">    .zt_pdf_rev = ys.<span class="built_in">pdfOmegaPerp</span>() * G * ys.rr,  <span class="comment">// 頂点ztがysからサンプリングされた場合の面積PDF</span></span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>connectToEye</code>と合わせるため、結果を<code>optional</code>の<code>Connection</code>を返すよう変更</li>
+<li>確率密度：<code>Vertex::pdfOmegaPerp</code> は接続する頂点が拡散面同士なので<code>1/PI</code>で、それと幾何項<code>G</code>と<code>rr</code>を乗ずることで算出できる</li>
+</ul>
+<h3 id="calculatePathWeight-経路の重み計算"><a href="#calculatePathWeight-経路の重み計算" class="headerlink" title="calculatePathWeight: 経路の重み計算"></a>calculatePathWeight: 経路の重み計算</h3><p>MISに関わる、ここも重要なパート：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 経路の重み計算（MIS: パワーヒューリスティック、β = 2）</span></span><br><span class="line"><span class="comment">// s: lightSubpath 配列のインデックス（頂点数は s + 1。視点部分経路での光源直接ヒット時は s = -1）</span></span><br><span class="line"><span class="comment">// t: eyeSubpath 配列のインデックス（頂点数は t + 1。視点接続時は t = 0）</span></span><br><span class="line"><span class="function"><span class="type">double</span> <span class="title">calculatePathWeight</span><span class="params">(<span class="type">const</span> vector&lt;Vertex&gt;&amp; lightSubpath, <span class="type">int</span> s,</span></span></span><br><span class="line"><span class="params"><span class="function">                           <span class="type">const</span> vector&lt;Vertex&gt;&amp; eyeSubpath, <span class="type">int</span> t,</span></span></span><br><span class="line"><span class="params"><span class="function">                           <span class="type">double</span> ys_pdf_rev = <span class="number">0</span>, <span class="type">double</span> zt_pdf_rev = <span class="number">0</span>)</span> </span>&#123;</span><br><span class="line"><span class="meta">#<span class="keyword">if</span> !NO_PRECALC_MIS_FACTOR</span></span><br><span class="line">  <span class="type">double</span> denom;  <span class="comment">// MISの分母：各戦略での接続確率密度（の比）のパワーヒューリスティック値合計</span></span><br><span class="line">  <span class="keyword">if</span> (s == <span class="number">-1</span>) &#123;  <span class="comment">// 視点部分経路で光源にたどり着いた</span></span><br><span class="line">    ...</span><br><span class="line">  &#125; <span class="keyword">else</span> <span class="keyword">if</span> (t == <span class="number">0</span>) &#123;  <span class="comment">// 視点直接接続 (Light Tracing)</span></span><br><span class="line">    <span class="type">const</span> Vertex&amp; ys = lightSubpath[s];</span><br><span class="line">    <span class="type">double</span> ps_1 = ys_pdf_rev / ys.pdf_fwd;  <span class="comment">// 現在の接続を光源側に1つずらす際の確率密度の増減係数</span></span><br><span class="line">    denom = (ps_1 * ps_1) * ys.mis_factor;</span><br><span class="line">  &#125; <span class="keyword">else</span> &#123;        <span class="comment">// 接続エッジをまたぐ確率密度から計算</span></span><br><span class="line">    ...</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> <span class="number">1.0</span> / (<span class="number">1</span> + denom);  <span class="comment">// `1+` は現在の接続経路の確率密度比の分</span></span><br><span class="line"><span class="meta">#<span class="keyword">else</span></span></span><br><span class="line">  ...</span><br><span class="line"></span><br><span class="line">  <span class="keyword">if</span> (s &gt;= <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="comment">// 接続エッジ (y_s &lt;-&gt; z_t) の面積PDFを設定</span></span><br><span class="line">    nodes[s + <span class="number">1</span>].pdf_fwd = zt_pdf_rev;</span><br><span class="line">    nodes[s    ].pdf_rev = ys_pdf_rev;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// パワーヒューリスティック。R は各技法の PDF 比なので、分母には R^2 を足す。</span></span><br><span class="line">  <span class="type">double</span> denom = <span class="number">1.0</span>;  <span class="comment">// 本来なら(s, t)経路の確率密度を初期値とするんだけど、比で扱うため実の値を計算する必要がない。</span></span><br><span class="line"></span><br><span class="line">  <span class="comment">// 左（逆）方向 (S&#x27; &lt;= s)</span></span><br><span class="line">  <span class="type">double</span> R = <span class="number">1.0</span>;  <span class="comment">// denomの初期値と同じく、比のため1.0で。</span></span><br><span class="line">  <span class="keyword">for</span> (<span class="type">int</span> i = s; i &gt;= <span class="number">0</span>; --i) &#123;</span><br><span class="line">    Node&amp; node = nodes[i];</span><br><span class="line">    R *= node.pdf_rev / node.pdf_fwd;</span><br><span class="line">    <span class="comment">// nodes[i] と nodes[i-1] がともに DIFF の場合のみ有効（S&#x27; = 0 は光源自身なので常に有効）。</span></span><br><span class="line">    <span class="keyword">if</span> (node.refl == DIFF &amp;&amp; (i == <span class="number">0</span> || nodes[i - <span class="number">1</span>].refl == DIFF))</span><br><span class="line">      denom += R * R;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 右（順）方向 (S&#x27; &gt; s)</span></span><br><span class="line">  R = <span class="number">1.0</span>;  <span class="comment">// 同じく。</span></span><br><span class="line">  <span class="keyword">for</span> (<span class="type">int</span> i = s; ++i &lt; k; ) &#123;</span><br><span class="line">    Node&amp; node = nodes[i];</span><br><span class="line">    R *= node.pdf_fwd / node.pdf_rev;</span><br><span class="line">    <span class="comment">// nodes[i] と nodes[i+1] がともに DIFF、または PINHOLE_CAM の場合</span></span><br><span class="line">    <span class="keyword">if</span> (node.refl == DIFF &amp;&amp; (nodes[i + <span class="number">1</span>].refl == DIFF || nodes[i + <span class="number">1</span>].refl == PINHOLE_CAM))</span><br><span class="line">      denom += R * R;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">return</span> <span class="number">1.0</span> / denom;</span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>引数に<code>ys_pdf_rev</code>, <code>zt_pdf_rev</code>を追加</li>
+<li>視点接続の場合には<code>t==0</code>で呼び出される</li>
+<li>Part 2で組み込んだ、MISの重みをO(1)で計算する方法と、愚直に頂点を辿って計算する2通りに対応<ul>
+<li><code>!NO_PRECALC_MIS_FACTOR</code>の場合：<ul>
+<li><code>t==0</code>の場合：<code>ys_pdf_rev</code>を反映</li>
+<li><code>t&gt;0</code>の場合：次の<code>traceScene</code>で視点部分経路の<code>mis_factor</code>に組み込まれている</li>
+</ul>
+</li>
+<li><code>NO_PRECALC_MIS_FACTOR</code>の場合：<ul>
+<li><code>t==0</code>の場合：<code>nodes[s].pdf_rev</code>に<code>ys_pdf_rev</code>を入れて、それが「左（逆）方向」で使用される</li>
+<li><code>t&gt;0</code>の場合：右（順）方向で<code>nodes[i + 1].refl == PINHOLE_CAM</code> の場合を含めるようにして視点にも接続可能と判定させ、重みに反映</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>以前行なっていた経路長が1以下のときに<code>1.0</code>を返すという早期離脱は削除する必要がある：<ul>
+<li>光源を直接見る経路に限られていたところを、今回は視点接続経路も追加されるため</li>
+</ul>
+</li>
+</ul>
+<h3 id="Camera-構造体"><a href="#Camera-構造体" class="headerlink" title="Camera 構造体"></a>Camera 構造体</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">Camera</span> &#123;</span><br><span class="line">  <span class="type">int</span> w, h;</span><br><span class="line">  Vec pos, dir;</span><br><span class="line">  Vec cx_w, cy_h, d0;</span><br><span class="line">  Vec icx, icy;</span><br><span class="line">  <span class="type">double</span> a_film = <span class="number">0</span>;  <span class="comment">// 焦点距離1における仮想フィルムの面積</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">Camera</span>(<span class="type">int</span> w_, <span class="type">int</span> h_) : <span class="built_in">w</span>(w_), <span class="built_in">h</span>(h_) &#123;&#125;</span><br><span class="line"></span><br><span class="line">  <span class="function"><span class="type">void</span> <span class="title">lookat</span><span class="params">(<span class="type">const</span> Vec&amp; pos_, <span class="type">const</span> Vec&amp; target, <span class="type">const</span> Vec&amp; up, <span class="type">double</span> fov)</span> </span>&#123;</span><br><span class="line">    pos = pos_;</span><br><span class="line">    dir = (target - pos).<span class="built_in">norm</span>();</span><br><span class="line">    <span class="type">double</span> film_h = <span class="built_in">tan</span>(fov * <span class="number">0.5</span>) * <span class="number">2.0</span>;</span><br><span class="line">    <span class="type">double</span> film_w = film_h * w / h;</span><br><span class="line">    a_film = film_w * film_h;</span><br><span class="line"></span><br><span class="line">    Vec u = (dir % up).<span class="built_in">norm</span>(), v = u % dir;</span><br><span class="line">    Vec cx = u * film_w, cy = v * film_h;</span><br><span class="line">    icx = cx * (<span class="number">1.0</span> / cx.dot(cx));</span><br><span class="line">    icy = cy * (<span class="number">1.0</span> / cy.dot(cy));</span><br><span class="line"></span><br><span class="line">    cx_w = cx * (<span class="number">1.0</span> / w);</span><br><span class="line">    cy_h = cy * (<span class="number">1.0</span> / h);</span><br><span class="line">    d0 = dir - cx * <span class="number">0.5</span> - cy * <span class="number">0.5</span>;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="function">Ray <span class="title">generateRay</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y, <span class="type">unsigned</span> <span class="type">short</span> *Xi)</span> <span class="type">const</span> </span>&#123;</span><br><span class="line">    <span class="type">double</span> dx = <span class="built_in">erand48</span>(Xi), dy = <span class="built_in">erand48</span>(Xi);</span><br><span class="line">    Vec d = (cx_w * (x + dx) + cy_h * (y + dy) + d0).<span class="built_in">norm</span>();</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">Ray</span>(pos, d);</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// プライマリレイに対するセンサー重要度 (Importance: We) を計算</span></span><br><span class="line">  <span class="function"><span class="type">double</span> <span class="title">evalImportance</span><span class="params">(<span class="type">const</span> Ray&amp; r)</span> <span class="type">const</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">calcImportance</span>(dir.dot(r.d));</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 入射方向 d (正規化済み: p -&gt; cam) をフィルムに投影し、画素座標とセンサー重要度 (Importance: We) を計算（枠外なら 0）</span></span><br><span class="line">  <span class="function"><span class="type">double</span> <span class="title">projectToFilm</span><span class="params">(<span class="type">const</span> Vec&amp; d, <span class="type">int</span>* out_x, <span class="type">int</span>* out_y)</span> <span class="type">const</span> </span>&#123;</span><br><span class="line">    <span class="type">double</span> cos_cam = -d.dot(dir);</span><br><span class="line">    <span class="comment">// assert(cos_cam &gt; 0);  // 内積値が正であることは確認済みということを前提</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// フィルム上の位置</span></span><br><span class="line">    Vec p_film = d * (<span class="number">-1.0</span> / cos_cam);  <span class="comment">// `- dir` することでカメラ座標系深度成分が0になるが、直交する`icx`や`icy`の内積には影響がないので省略</span></span><br><span class="line">    <span class="type">double</span> u = p_film.dot(icx) + <span class="number">0.5</span>;</span><br><span class="line">    <span class="type">double</span> v = p_film.dot(icy) + <span class="number">0.5</span>;</span><br><span class="line">    <span class="type">int</span> ix = <span class="built_in">floor</span>(u * w);</span><br><span class="line">    <span class="type">int</span> iy = <span class="built_in">floor</span>(v * h);</span><br><span class="line">    <span class="keyword">if</span> (ix &lt; <span class="number">0</span> || ix &gt;= w || iy &lt; <span class="number">0</span> || iy &gt;= h)</span><br><span class="line">      <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">    *out_x = ix;</span><br><span class="line">    *out_y = iy;</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">calcImportance</span>(cos_cam);</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">  <span class="comment">// カメラ光軸とのなす角の余弦 cos_cam からセンサー重要度 We (= 投影立体角PDF) を計算</span></span><br><span class="line">  <span class="comment">// フィルム全体面積 a_film を基準（サンプリング本数比と相殺）</span></span><br><span class="line">  <span class="function"><span class="keyword">inline</span> <span class="type">double</span> <span class="title">calcImportance</span><span class="params">(<span class="type">double</span> cos_cam)</span> <span class="type">const</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">1.0</span> / (a_film * <span class="built_in">pow</span>(cos_cam, <span class="number">4</span>));</span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>コンストラクタで出力画像の横幅と縦幅を受け取り、<code>lookat</code>で視点の姿勢を設定、<code>generateRay</code>でピクセル内を一様サンプリングするプライマリレイを生成</li>
+<li><code>evalImportance</code>: プライマリレイに対応するインポータンスを計算</li>
+<li><code>projectToFilm</code>: ピンホールカメラへの入射角からセンサーのインポータンスを計算<ul>
+<li>また影響を受けるピクセル(<code>ix</code>, <code>iy</code>)も求める</li>
+</ul>
+</li>
+<li>インポータンスは両者とも同じプライベート関数<code>calcImportance</code>で計算</li>
+</ul>
+<h3 id="Vertex-頂点情報"><a href="#Vertex-頂点情報" class="headerlink" title="Vertex: 頂点情報"></a>Vertex: 頂点情報</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">Vertex</span> &#123;</span><br><span class="line">  ...</span><br><span class="line"></span><br><span class="line">  <span class="comment">// この頂点から次方向をサンプリングする際の投影立体角PDF (p_omega_perp)</span></span><br><span class="line">  <span class="comment">// DIFF: 1/π、SPEC・REFR: 1.0、PINHOLE_CAM: We (= brdf.x)</span></span><br><span class="line">  <span class="function"><span class="type">double</span> <span class="title">pdfOmegaPerp</span><span class="params">()</span> <span class="type">const</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (refl == PINHOLE_CAM)</span><br><span class="line">      <span class="keyword">return</span> brdf.x;  <span class="comment">// brdf にカメラのインポータンスWeが格納されているので、それを使用する</span></span><br><span class="line">    <span class="keyword">return</span> refl == DIFF ? <span class="number">1.0</span> / M_PI : <span class="number">1.0</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>投影立体角PDFを計算するメンバ関数<code>pdfOmegaPerp</code>を追加<ul>
+<li><code>PINHOLE_CAM</code>の場合、インポータンスと等しいことを利用（<code>brdf</code>に格納されている）</li>
+</ul>
+</li>
+</ul>
+<h3 id="traceScene-部分経路追跡"><a href="#traceScene-部分経路追跡" class="headerlink" title="traceScene: 部分経路追跡"></a>traceScene: 部分経路追跡</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">traceScene</span><span class="params">(Ray r, <span class="type">unsigned</span> <span class="type">short</span> *Xi, vector&lt;Vertex&gt;* path, <span class="type">int</span> maxDepth=INT_MAX)</span></span>&#123;</span><br><span class="line">  <span class="keyword">for</span> (<span class="type">int</span> depth = <span class="number">0</span>; depth &lt; maxDepth; ++depth) &#123;</span><br><span class="line">    ...</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 前方面積PDF (直前頂点 prev から現在の頂点 v へのサンプリング面積PDF)</span></span><br><span class="line">    v.pdf_fwd = prev.<span class="built_in">pdfOmegaPerp</span>() * G * prev.rr;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 後方面積PDF (現在の頂点 v から直前頂点 prev への逆サンプリング面積PDF)</span></span><br><span class="line">    <span class="comment">// ピンホールカメラには到達しないため prev.pdf_rev (= 0.0) は更新しない</span></span><br><span class="line">    <span class="keyword">if</span> (prev.refl != PINHOLE_CAM) &#123;</span><br><span class="line">      prev.pdf_rev = v.<span class="built_in">pdfOmegaPerp</span>() * G * v.rr;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// MIS 累積係数の再帰更新</span></span><br><span class="line">    <span class="type">double</span> m = prev.pdf_rev / prev.pdf_fwd;</span><br><span class="line">    <span class="type">double</span> delta = (v.refl == DIFF &amp;&amp; (prev.refl == DIFF || prev.refl == PINHOLE_CAM)) ? <span class="number">1</span> : <span class="number">0</span>;</span><br><span class="line">    v.mis_factor = delta + (m * m) * prev.mis_factor;</span><br><span class="line"></span><br><span class="line">    ...</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>確率密度の算出：<ul>
+<li>現在の頂点への順方向確率密度<code>v.pdf_fwd</code>は、前の頂点が<code>PINHOLE_CAM</code>の場合<code>pdfOmegaPerp</code>がインポータンスを返し、それと<code>G</code>との乗算によって面積PDFが求まる</li>
+<li>１つ前の頂点への逆方向確率密度<code>prev.pdf_rev</code>は、<code>prev</code>が<code>PINHOLE_CAM</code>の場合には<code>generateEyeSubpath</code>での生成時に<code>pdf_rev</code>に<code>0</code>が入っているので、それは更新しないようにする</li>
+</ul>
+</li>
+<li><code>mis_factor</code>計算用の<code>delta</code>を、<code>PINHOLE_CAM</code>の場合も接続可能を表す<code>1.0</code>にする</li>
+</ul>
+<h3 id="calculateThroughput-スループットの計算"><a href="#calculateThroughput-スループットの計算" class="headerlink" title="calculateThroughput: スループットの計算"></a>calculateThroughput: スループットの計算</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function">Vec <span class="title">calculateThroughput</span><span class="params">(<span class="type">const</span> Vertex&amp; vi, <span class="type">const</span> Vertex&amp; vj)</span> </span>&#123;</span><br><span class="line">  <span class="comment">// 面積PDFは pA = vi.pdfOmegaPerp() * G * vi.rr なので、</span></span><br><span class="line">  <span class="comment">// bsdf * G / pA = bsdf / (vi.pdfOmegaPerp() * vi.rr) となり G が打ち消し合う</span></span><br><span class="line">  <span class="keyword">return</span> vi.throughput.<span class="built_in">mult</span>(vi.brdf * (<span class="number">1.0</span> / (vi.<span class="built_in">pdfOmegaPerp</span>() * vi.rr)));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>限りなくシンプルに、統一された形になった！<ul>
+<li>場合分けは<code>Vertex::pdfOmegaPerp</code>に押し付けられた</li>
+</ul>
+</li>
+<li>前頂点<code>vi</code>が視点<code>PINHOLE_CAM</code>の場合、<code>brdf</code>と<code>pdfOmegaPerp</code>が同じ値で打ち消されることになる</li>
+<li>Part 2の「幾何項Gと確率密度の打ち消し」を行わない場合でも、スループット✖️BRDF✖️G&#x2F;<code>vj.pdf_fwd</code>で計算できる<ul>
+<li><code>vj.pdf_fwd</code>は<code>vi.pdfOmegaPerp()</code>✖️G✖️<code>vi.rr</code>なので全く等しい（誤差以外）</li>
+</ul>
+</li>
+</ul>
+<h3 id="main-エントリ関数"><a href="#main-エントリ関数" class="headerlink" title="main: エントリ関数"></a>main: エントリ関数</h3><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">ifdef</span> _OPENMP</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;omp.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> MAX_THREADS()  omp_get_max_threads()</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> TID()          omp_get_thread_num()</span></span><br><span class="line"><span class="meta">#<span class="keyword">else</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> MAX_THREADS()  1</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> TID()          0</span></span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">(<span class="type">int</span> argc, <span class="type">char</span> *argv[])</span></span>&#123;</span><br><span class="line">  <span class="type">int</span> w=<span class="number">640</span>, h=<span class="number">480</span>; <span class="type">long</span> samps = argc==<span class="number">2</span> ? <span class="built_in">atol</span>(argv[<span class="number">1</span>]) : <span class="number">1</span>; <span class="comment">// # samples</span></span><br><span class="line">  <span class="type">double</span> fov = <span class="built_in">atan</span>(<span class="number">0.5135</span> / <span class="number">2</span>) * <span class="number">2</span>; <span class="comment">// deg2rad(28.8)</span></span><br><span class="line">  <span class="function">Vec <span class="title">cam_pos</span><span class="params">(<span class="number">50</span>, <span class="number">52</span>, <span class="number">295.6</span>)</span>, cam_dir </span>= <span class="built_in">Vec</span>(<span class="number">0</span>, <span class="number">-0.042612</span>, <span class="number">-1</span>).<span class="built_in">norm</span>();</span><br><span class="line">  <span class="function">Camera <span class="title">camera</span><span class="params">(w, h)</span></span>; camera.<span class="built_in">lookat</span>(cam_pos, cam_pos + cam_dir, <span class="built_in">Vec</span>(<span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>), fov);</span><br><span class="line">  Vec* master_film = <span class="keyword">new</span> Vec[w*h];</span><br><span class="line"></span><br><span class="line">  <span class="type">const</span> <span class="type">int</span> max_threads = <span class="built_in">MAX_THREADS</span>();</span><br><span class="line">  Vec** thread_films = <span class="keyword">new</span> Vec*[max_threads];</span><br><span class="line">  <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; max_threads; ++i)</span><br><span class="line">    thread_films[i] = <span class="keyword">new</span> Vec[w * h];</span><br><span class="line"></span><br><span class="line">  <span class="keyword">for</span> (<span class="type">long</span> s=<span class="number">0</span>, ns=<span class="number">4</span>; ++s &lt;= samps; )&#123;</span><br><span class="line">    <span class="built_in">fprintf</span>(stderr, <span class="string">&quot;\rRendering (%ld/%ld spp) %5.2f%%&quot;</span>, s, samps, <span class="number">100.</span>*s/samps);</span><br><span class="line"><span class="meta">#<span class="keyword">pragma</span> omp parallel for schedule(dynamic, 1)       <span class="comment">// OpenMP</span></span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> y=<span class="number">0</span>; y&lt;h; y++)&#123;                       <span class="comment">// Loop over image rows</span></span><br><span class="line">      <span class="type">unsigned</span> <span class="type">short</span> Xi[<span class="number">3</span>]; Xi[<span class="number">0</span>]=s&gt;&gt;<span class="number">32</span>; Xi[<span class="number">1</span>]=(s&gt;&gt;<span class="number">16</span>)+y*<span class="number">40503</span>; Xi[<span class="number">2</span>]=s;</span><br><span class="line">      <span class="type">const</span> <span class="type">int</span> tid = <span class="built_in">TID</span>();</span><br><span class="line">      <span class="keyword">for</span> (<span class="type">int</span> x=<span class="number">0</span>; x&lt;w; x++) &#123;   <span class="comment">// Loop cols</span></span><br><span class="line">        <span class="built_in">radiance</span>(camera, x, y, Xi, thread_films[tid]);</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (s &gt;= ns || s &gt;= samps) &#123;</span><br><span class="line">      <span class="comment">// 全スレッドのバッファを合算して画像を出力</span></span><br><span class="line">      <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; w * h; ++i) &#123;</span><br><span class="line">        <span class="function">Vec <span class="title">total</span><span class="params">(<span class="number">0</span>)</span></span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> tid = <span class="number">0</span>; tid &lt; max_threads; ++tid)</span><br><span class="line">          total = total + thread_films[tid][i];</span><br><span class="line">        master_film[i] = total;</span><br><span class="line">      &#125;</span><br><span class="line">      <span class="built_in">savePpm</span>(<span class="string">&quot;image.ppm&quot;</span>, w, h, master_film, <span class="number">1.0</span>/s);</span><br><span class="line">      ns &lt;&lt;= <span class="number">1</span>; &#125; &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>カメラ機能をクラスに分離したので、インスタンスの初期化</li>
+<li>マルチスレッドの計算が衝突しないようにするために、複数の画像バッファ<code>thread_films</code>を確保</li>
+<li><code>radiance</code> にカメラとフィルム、対象ピクセル座標を渡して呼び出し</li>
+</ul>
+<h2 id="実行結果"><a href="#実行結果" class="headerlink" title="実行結果"></a>実行結果</h2><p>視点にも経路を接続するようにしたことによって、サンプル数が少なくてもコースティクスがくっきりと現れるようになった。
+また画面全体に発生していたファイアフライノイズがほぼなくなった。</p>
+<h3 id="まだスペキュラ面にはノイズが発生する"><a href="#まだスペキュラ面にはノイズが発生する" class="headerlink" title="まだスペキュラ面にはノイズが発生する"></a>まだスペキュラ面にはノイズが発生する</h3><div style="text-align:center"><img style="width:90%; image-rendering:pixelated" src="/assets/blog/bidirectional-pt/bidir_pt.eye-connect-spec.webp"></div>
+
+<p>視点接続で双方向パストレの主要な機能は実装されたことになるがそれでも万能ではなく、特にスペキュラ面にファイアフライノイズが発生する。
+スペキュラ面に反射して到達した拡散面上の頂点自体は光源からの部分経路の頂点と結ぶことができるためそのような経路のノイズは少ないのだけど、
+そこから再度スペキュラ反射で光源に達する経路が問題になる。</p>
+<p>スペキュラ反射なので特定方向のみ高い寄与が発生するが、経路接続では生成できない（スペキュラ面なので）。
+そのためランダムに探索するしかなく、光源が小さい場合には稀にしか到達できず、低い発生確率の逆数で大きな寄与が加えられてノイズとなってしまう。</p>
+<p>これはSDSパスと呼ばれ、上の画像でいえば右壁の鏡面に映るコースティクスとかはわかりやすいけど、それだけじゃなくてスペキュラ面全体に発生する。</p>
+<h3 id="サンプリング戦略ごとの寄与（重みなし）"><a href="#サンプリング戦略ごとの寄与（重みなし）" class="headerlink" title="サンプリング戦略ごとの寄与（重みなし）"></a>サンプリング戦略ごとの寄与（重みなし）</h3><p><a href="/assets/blog/bidirectional-pt/bidir_pt-contrib2.jpg"><img src="/assets/blog/bidirectional-pt/bidir_pt-contrib2.small.jpg" alt="サンプリング戦略ごとの寄与"></a></p>
+<ul>
+<li>左上が<code>(s=-1,t=0)</code>（光源部分経路の頂点数0, 視点部分経路の頂点数1（ただしそれは経路長0なので寄与が存在しない））で、右方向が光源側<code>s</code>の増加、下方向が視点側<code>t</code>の増加<ul>
+<li>ピンホールカメラなので<code>t=-1</code>の行（光源部分経路でカメラに到達）は存在しない</li>
+</ul>
+</li>
+<li>斜め（／）の組が同じ経路長で、戦略により多少違えど、MISの重みを掛けていないので同じグループ内はおよそ同じ明るさの画像に収束する（拡散面は）<ul>
+<li>鏡やガラス面を経由すると経路長が+1や+2になるためにずれる</li>
+</ul>
+</li>
+</ul>
+<h2 id="雑記"><a href="#雑記" class="headerlink" title="雑記"></a>雑記</h2><h3 id="インポータンスって結局なんなの？"><a href="#インポータンスって結局なんなの？" class="headerlink" title="インポータンスって結局なんなの？"></a>インポータンスって結局なんなの？</h3><p>インポータンスとかいってわかったような風で一応計算はしたが、正直あまり腑に落ちてない。
+センサー<em>応答度</em>(Sensor <em>responsivity</em>)ということなので、どのくらいの影響を受けるかという係数みたいなもの、だとは思う。</p>
+<p>Veach論文ではさらにそれをただのセンサー係数と考えるのではなく、目から放たれる感度（<em>emitted importance function</em>）として考える、だとか。
+そしてレンダリング方程式（光輸送）とほぼ同じ形の*インポータンス輸送方程式(importance transport equation)*を考えて、その対応関係（随伴）によって理論的になんとか。</p>
+<ul>
+<li>Veach論文では3.7.1「測定方程式」3.7.3「インポータンスと随伴法(adjoint method)」4.5「センサーと測度」4.6「随伴演算子によるインポータンス輸送」あたりに書かれている。</li>
+<li>インポータンス輸送方程式は式3.20</li>
+</ul>
+<h3 id="インポータンスはスループットとして扱うべきなのでは？"><a href="#インポータンスはスループットとして扱うべきなのでは？" class="headerlink" title="インポータンスはスループットとして扱うべきなのでは？"></a>インポータンスはスループットとして扱うべきなのでは？</h3><p>カメラ内部の係数であるインポータンスは現状視点頂点の<code>Vertex::brdf</code>に格納している。
+しかし視点頂点で反射してるわけではないので違和感がある。
+意味的には、運ぶ・影響する量を扱う<code>throughput</code>に格納するべきじゃないのか？</p>
+<p>結論としては、<code>throughput</code>より<code>brdf</code>に入れた方がよい、2つ理由がある。
+理論的にインポータンスは視点からどの方向へ進むかに依存する重みなので、頂点までの累積値<code>throughput</code>より方向依存の反射特性<code>brdf</code>と同じ役割を持つため。
+また実装面でも<code>brdf</code>に入れておけば<code>calculateThroughput</code>が通常頂点と完全に同じ式で統一できるため。</p>
+<ul>
+<li>単に<code>brdf</code>というメンバ変数名が悪いのかもしれない（がシンプルな改善案は浮かばず…）。</li>
+</ul>
+<h3 id="インポータンスと確率密度が同じなのは偶然？"><a href="#インポータンスと確率密度が同じなのは偶然？" class="headerlink" title="インポータンスと確率密度が同じなのは偶然？"></a>インポータンスと確率密度が同じなのは偶然？</h3><p>カメラのインポータンス \(W_e\) とプライマリレイの投影立体角確率密度 \(p_{\omega^\perp}\) がどちらも \(\frac{1}{A_{\text{film}} \cos^4\theta_{\text{cam}}}\) で、完全に一致する。
+これはたまたまなのか？
+実はレイの生成をインポータンスにマッチさせているからなのだ。</p>
+<p>先に決まる基準（インポータンス \(W_e\)）：
+ピンホールから距離1に平坦な仮想フィルム（面積 \(A_{\text{film}}\)）を置き、フィルム上のどこに当たった光も一様な感度 \(\frac{1}{A_{\text{film}}}\) で記録するというカメラ仕様を決めた時点で、角度あたりの感度 \(W_e\) が定まる。</p>
+<p>それに合わせたレイの撃ち方（確率密度 \(p_{\omega^\perp}\)）：
+もしプライマリレイを「ピンホールから半球方向に一様に撃つ」といった方法で生成していたら、確率密度は \(W_e\) とは一致しない。
+そうではなく、カメラの感度がフィルム面上で一様であることに合わせて「フィルム面上で一様に乱数を振ってピンホールを通す」という撃ち方をしているからこそ、角度に変換した確率密度 \(p_{\omega^\perp}\) が \(W_e\) に完全に一致する。</p>
+<p>通常のパストレでインポータンスや視点からの確率密度を意識しなくてよかったのは、ピクセル内に一様に乱数を振ってレイを撃つことで打ち消されていたからだったというわけ：</p>
+<ul>
+<li><a href="https://agraphicsguynotes.com/posts/the_missing_primary_ray_pdf_in_path_tracing/">The Missing Primary Ray PDF in Path Tracing · A Graphics Guy’s Note</a></li>
+</ul>
+<h3 id="フィルムじゃなくピクセル面積なのでは？"><a href="#フィルムじゃなくピクセル面積なのでは？" class="headerlink" title="フィルムじゃなくピクセル面積なのでは？"></a>フィルムじゃなくピクセル面積なのでは？</h3><p>導出したインポータンスはフィルム面全体の面積\(A_{\text{film}}\)で除算している。
+生成する画像全体を考えればそうだけど、色の推定は各ピクセルで行われることを考えると、ピクセル面積\(A_{\text{pixel}}\)なのでは？という疑問が湧く。</p>
+<p>結論からいうと、本当ならピクセル面積\(A_{\text{pixel}}\)なんだけど「1ピクセルあたりのサンプル数(Samples Per Pixel, spp)で計算している＝画像全体を１つの単位にしているから」になる。</p>
+<p>ピクセルの色の推定をモンテカルロ積分で行う際にspp個のサンプルを平均する。
+ただこれはピクセルごとのサンプル数なので、トータルではピクセル数倍のサンプルがなされている。
+そして今回組み込んだ視点接続はピクセルごとではなく、どのサンプルも画像の全ピクセルに影響を与える可能性がある。
+しかし平均を求める際にはsppでしか除算していない。
+プライマリレイに関する推定はそれでいいのだけど、視点接続経路はさらにピクセル数で除算する必要がある。</p>
+<p>そのピクセル数をインポータンスの分母のピクセル面積にあらかじめ掛けておく＝代わりにフィルム面積を用いることで整合がとれる。</p>
+
+
+                
+                    <hr style="margin:48px 0 8px">
+                    <ul class="pager" style="display:flex; flex-direction:row; column-gap:8px">
+                        
+                        
+                            <li class="next" style="flex: 1 50%; text-align:right"><a href="/blog/2026/10/08/bidirectional-pt-opt.html">前：双方向パストレ Part 2：多少の最適化<span class="glyphicon glyphicon-chevron-right"></span></a></li>
+                        
+                    </ul>
+                
+
+                
+
+            </div>
+
+            <!-- Related posts -->
+            <div class="col-lg-3 col-md-3">
+                <div class="related-posts">
+                    <hr>
+                    <h3>関連記事</h3>
+                    <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/05/12/3d-obj-format.html" title="Processing(Java)で.objファイル読み込み" rel="bookmark">Processing(Java)で.objファイル読み込み</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/05/12/3d-ply-format.html" title="Processing(Java)で.plyファイル読み込み" rel="bookmark">Processing(Java)で.plyファイル読み込み</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2010/02/07/aabb-tree.html" title="AABBTreeを組み込んで、レイトレでポリゴン描画" rel="bookmark">AABBTreeを組み込んで、レイトレでポリゴン描画</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2026/01/07/anisotropic-reflection.html" title="PBRマテリアルの異方性反射" rel="bookmark">PBRマテリアルの異方性反射</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/blog/2009/09/11/aobench-in-cuda.html" title="CUDAでAO bench" rel="bookmark">CUDAでAO bench</a></h3></div></li></ul>
+                </div>
+
+                <!-- Recent posts -->
+                <div class="recent-posts">
+                    <hr>
+                    <h3>新着記事</h3>
+                    <ul class="recent_posts"><li class="recent_post"><a href="/blog/2026/12/02/bidirectional-pt-eye-connect.html">双方向パストレ Part 3：視点との接続</a></li><li class="recent_post"><a href="/blog/2026/10/08/bidirectional-pt-opt.html">双方向パストレ Part 2：多少の最適化</a></li><li class="recent_post"><a href="/blog/2026/09/30/bidirectional-pt-mis.html">双方向パストレ Part 1：複数経路でMIS適用</a></li><li class="recent_post"><a href="/blog/2026/09/04/pentomino-sat.html">ペントミノパズルをSATソルバで解く</a></li><li class="recent_post"><a href="/blog/2026/08/26/path-integral-pt.html">光源・視点双方からの経路を接続するパストレーサー（経路積分）</a></li></ul>
+                </div>
+            </div>
+
+            <!-- Comments -->
+            
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    
+
+
+                </div>
+            
+        </div>
+    </div>
+</article>
+
+
+    <!-- Footer -->
+    <hr />
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <ul class="list-inline text-center">
+                    
+
+                    
+
+                    
+                        <li>
+                            <a href="https://github.com/tyfkda" target="_blank">
+                                <span class="fa-stack fa-lg">
+                                    <i class="fa fa-circle fa-stack-2x"></i>
+                                    <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                                </span>
+                            </a>
+                        </li>
+                    
+
+                    
+
+                    
+
+                    
+                </ul>
+                <p class="copyright text-muted">&copy; 2026 tyfkda<br></p>
+                <p class="copyright text-muted">Original Theme <a target="_blank" href="http://startbootstrap.com/template-overviews/clean-blog/">Clean Blog</a> from <a href="http://startbootstrap.com/" target="_blank">Start Bootstrap</a></p>
+                <p class="copyright text-muted">Adapted for <a target="_blank" href="https://hexo.io/">Hexo</a> by <a href="http://www.codeblocq.com/" target="_blank">Jonathan Klughertz</a></p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+    <!-- After footer scripts -->
+    
+<!-- jQuery -->
+<script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
+
+<!-- Bootstrap -->
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+
+<!-- Gallery -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.js" type="text/javascript" charset="utf-8"></script>
+
+<!-- Disqus Comments -->
+
+
+</body>
+</html>

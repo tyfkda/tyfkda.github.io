@@ -93,7 +93,7 @@
     
 
     
-<meta name="generator" content="Hexo 8.1.1"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -216,7 +216,7 @@ Ruby側では <code>require &quot;js&quot;</code> して <code>JS</code> 経由�
 <figure class="highlight js"><table><tr><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">jsFunc</span>(<span class="params">...args</span>) &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;jsFunc called!&#x27;</span>, args)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>Rubyから呼び出す：</p>
-<figure class="highlight rb"><table><tr><td class="code"><pre><span class="line"><span class="variable constant_">JS</span><span class="symbol">:</span><span class="symbol">:global</span>.call(<span class="symbol">:jsFunc</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>)</span><br></pre></td></tr></table></figure>
+<figure class="highlight rb"><table><tr><td class="code"><pre><span class="line"><span class="variable constant_">JS</span>::global.call(<span class="symbol">:jsFunc</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>)</span><br></pre></td></tr></table></figure>
 
 <ul>
 <li>呼び出す関数名はシンボルでも文字列でもよい</li>
@@ -230,7 +230,7 @@ Ruby側では <code>require &quot;js&quot;</code> して <code>JS</code> 経由�
 <h4 id="Uint8Array"><a href="#Uint8Array" class="headerlink" title="Uint8Array"></a>Uint8Array</h4><p>RubyとJavaScript間で小規模以上のデータをやり取りしたいが配列はダメだった。
 <code>Uint8Array</code> はどうかと試したら可能だった。</p>
 <p>Rubyから</p>
-<figure class="highlight rb"><table><tr><td class="code"><pre><span class="line">u8a = <span class="variable constant_">JS</span><span class="symbol">:</span><span class="symbol">:eval</span>(<span class="string">&#x27;return new Uint8Array(30)&#x27;</span>)</span><br></pre></td></tr></table></figure>
+<figure class="highlight rb"><table><tr><td class="code"><pre><span class="line">u8a = <span class="variable constant_">JS</span>::eval(<span class="string">&#x27;return new Uint8Array(30)&#x27;</span>)</span><br></pre></td></tr></table></figure>
 
 <p>で生成して受け取れる。
 ブラケットを使って <code>u8a[0] = 123</code> とか普通にアクセスできる。
@@ -308,7 +308,7 @@ Rubyから関数を返してそれを呼び出してやればできるかと思�
                 <div class="recent-posts">
                     <hr>
                     <h3>新着記事</h3>
-                    <ul class="recent_posts"><li class="recent_post"><a href="/blog/2026/10/08/bidirectional-pt-opt.html">双方向パストレ Part 2：多少の最適化</a></li><li class="recent_post"><a href="/blog/2026/09/30/bidirectional-pt-mis.html">双方向パストレ Part 1：複数経路でMIS適用</a></li><li class="recent_post"><a href="/blog/2026/09/04/pentomino-sat.html">ペントミノパズルをSATソルバで解く</a></li><li class="recent_post"><a href="/blog/2026/08/26/path-integral-pt.html">光源・視点双方からの経路を接続するパストレーサー（経路積分）</a></li><li class="recent_post"><a href="/blog/2026/07/30/three-point-form-pt.html">3点形式でパストレーサーを動かしてみる</a></li></ul>
+                    <ul class="recent_posts"><li class="recent_post"><a href="/blog/2026/12/02/bidirectional-pt-eye-connect.html">双方向パストレ Part 3：視点との接続</a></li><li class="recent_post"><a href="/blog/2026/10/08/bidirectional-pt-opt.html">双方向パストレ Part 2：多少の最適化</a></li><li class="recent_post"><a href="/blog/2026/09/30/bidirectional-pt-mis.html">双方向パストレ Part 1：複数経路でMIS適用</a></li><li class="recent_post"><a href="/blog/2026/09/04/pentomino-sat.html">ペントミノパズルをSATソルバで解く</a></li><li class="recent_post"><a href="/blog/2026/08/26/path-integral-pt.html">光源・視点双方からの経路を接続するパストレーサー（経路積分）</a></li></ul>
                 </div>
             </div>
 
