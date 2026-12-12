@@ -190,7 +190,7 @@
 <p>その説明によれば、IPLは0xfe0000~0xffffffに配置されるとのこと。</p>
 <p><a href="http://datacrystal.romhacking.net/wiki/X68k:PM">X68k:PM - Data Crystal</a>によると、</p>
 <blockquote>
-<p>注意 リセット直後のみ $0000～$ffff は $ff0000～$ffffff と同じ内容が読める.</p>
+<p>注意 リセット直後のみ <code>$0000</code>～<code>$ffff</code> は <code>$ff0000</code>～<code>$ffffff</code> と同じ内容が読める.</p>
 </blockquote>
 <p>ということなので、MC68000のアドレス0x000000からはファイルの0x010000からが見えることになる。</p>
 <h3 id="MC68000の起動シーケンス"><a href="#MC68000の起動シーケンス" class="headerlink" title="MC68000の起動シーケンス"></a>MC68000の起動シーケンス</h3><p><a href="http://www.easy68k.com/EASy68Kforum/viewtopic.php?t=210">EASy68K • View topic - M68000 Startup Code Question (Newbie)</a> によれば、MC68000は起動時に0x000000から４バイトをA7(SP)に、次の４バイトをPCに取り出して実行を開始するらしい。</p>

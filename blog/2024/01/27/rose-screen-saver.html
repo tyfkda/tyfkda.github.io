@@ -94,33 +94,12 @@
     
 
     
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" integrity="sha384-WcoG4HRXMzYzfCgiyfrySxx90XSl2rxY5mnVY5TwtWE6KLrArNKn0T/mOgNL0Mmi" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
     <style>
         .katex {
             text-wrap: nowrap;
         }
     </style>
-
-    <!-- The loading of KaTeX is deferred to speed up page rendering -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" integrity="sha384-J+9dG2KMoiR9hqcFao0IBLwxt6zpcyN68IgwzsCSkbreXUjmNVRhPFTssqdSGjwQ" crossorigin="anonymous"></script>
-
-    <!-- To automatically render math in text elements, include the auto-render extension: -->
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
-        onload="renderMathInElement(document.body, {demiliters: [
-    // {left: '$', right: '$', display: false},
-    {left: '$$', right: '$$', display: true},
-    // {left: '\\[', right: '\\]', display: true},
-    {left: '\\(', right: '\\)', display: false},
-
-    // {left: '\\begin{equation}', right: '\\end{equation}', display: true},
-    // {left: '\\begin{align}', right: '\\end{align}', display: true},
-    // {left: '\\begin{alignat}', right: '\\end{alignat}', display: true},
-    // {left: '\\begin{gather}', right: '\\end{gather}', display: true},
-    // {left: '\\begin{CD}', right: '\\end{CD}', display: true},
-    // {left: '\\begin{eqnarray*}', right: '\\end{eqnarray*}', display: true},
-
-]}
-);"></script>
     
 <meta name="generator" content="Hexo 8.1.2"></head>
 
@@ -235,7 +214,7 @@
 <h3 id="あれこれ"><a href="#あれこれ" class="headerlink" title="あれこれ"></a>あれこれ</h3><p>大昔のMacでAfter Darkというスクリーンセーバーが好きだったなと思い出してYouTubeを漁ったところ動画を発見して、目コピで再現してみた。</p>
 <p>なんでRoseという名前なんだろうと思ったところ数学に<a href="https://en.wikipedia.org/wiki/Rose_(mathematics)">バラ関数</a>
 というものがあるとのこと。
-曲座標で\(r&#x3D;a\cos(k\theta)\)と表されるらしいがパラメータを補間してアニメーションさせられるようにするために
+曲座標で<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>a</mi><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r=a\cos(k\theta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span></span></span></span>と表されるらしいがパラメータを補間してアニメーションさせられるようにするために
 <a href="https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%94%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%95">スピログラフ</a>みたいに二重の円運動にしたらそれっぽくなったと思う。</p>
 <div class="youtube" style="width:100%; aspect-ratio:16/9"><iframe src="https://www.youtube.com/embed/P-qM5RQq3sU?si=EMLwuKrO7mdDUyhO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="width:100%; height:100%"></iframe></div>
 
